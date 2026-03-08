@@ -1,0 +1,52 @@
+{{/*
+  Gradient placeholder for posts without a cover image.
+  Input: dict with "title" (string), "category" (string)
+  Renders: a gradient div with centered category icon, same height as parent.
+
+  Gradient is deterministic per title using string length + character codes as hash.
+*/}}
+
+{{/* --- Light mode gradients --- */}}
+{{ $lightGradients := slice
+  (slice "#667eea" "#764ba2")
+  (slice "#f093fb" "#f5576c")
+  (slice "#4facfe" "#00f2fe")
+  (slice "#43e97b" "#38f9d7")
+  (slice "#fa709a" "#fee140")
+  (slice "#a18cd1" "#fbc2eb")
+}}
+
+{{/* --- Dark mode gradients --- */}}
+{{ $darkGradients := slice
+  (slice "#4a5568" "#553c6e")
+  (slice "#9b5a6a" "#9b4050")
+  (slice "#3a7ab5" "#0aacb5")
+  (slice "#2d9e56" "#28b09a")
+  (slice "#b0506e" "#b09a30")
+  (slice "#7a6a9e" "#b08ea8")
+}}
+
+{{/* --- Compute deterministic index from title --- */}}
+{{ $title := .title | default "untitled" }}
+{{ $hash := len $title }}
+{{/* Add some variation: multiply by a prime and use character count of md5 digits */}}
+{{ $hash = add $hash (len ($title | md5)) }}
+{{ $idx := mod $hash (len $lightGradients) }}
+
+{{ $lightPair := index $lightGradients $idx }}
+{{ $darkPair := index $darkGradients $idx }}
+
+{{ $lightFrom := index $lightPair 0 }}
+{{ $lightTo := index $lightPair 1 }}
+{{ $darkFrom := index $darkPair 0 }}
+{{ $darkTo := index $darkPair 1 }}
+
+{{/* --- Render --- */}}
+<div
+  class="flex h-full w-full items-center justify-center rounded-md transition-colors duration-300"
+  style="background: linear-gradient(135deg, {{ $lightFrom }}, {{ $lightTo }});"
+  x-bind:style="$store.darkMode.on
+    ? 'background: linear-gradient(135deg, {{ $darkFrom }}, {{ $darkTo }})'
+    : 'background: linear-gradient(135deg, {{ $lightFrom }}, {{ $lightTo }})'">
+  {{ partial "icons/category-icon.html" (dict "category" .category) }}
+</div>

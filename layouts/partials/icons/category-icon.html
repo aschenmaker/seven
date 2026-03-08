@@ -1,0 +1,33 @@
+{{/*
+  Category icon dispatcher.
+  Input: dict with "category" (string)
+  Output: renders the matching SVG icon partial
+*/}}
+{{ $category := .category | default "" | lower }}
+{{ $icon := "default" }}
+
+{{/* Go */}}
+{{ if or (in $category "go") (in $category "golang") }}
+  {{ $icon = "go" }}
+
+{{/* Code/Programming */}}
+{{ else if or (in $category "code") (or (in $category "programming") (in $category "tutorial")) }}
+  {{ $icon = "code" }}
+
+{{/* Document */}}
+{{ else if or (in $category "document") (or (in $category "docs") (or (in $category "文档") (in $category "doc"))) }}
+  {{ $icon = "document" }}
+
+{{/* Life */}}
+{{ else if or (in $category "life") (in $category "生活") }}
+  {{ $icon = "life" }}
+
+{{/* Tech */}}
+{{ else if or (in $category "tech") (or (in $category "技术") (in $category "technology")) }}
+  {{ $icon = "tech" }}
+
+{{ end }}
+
+<div class="h-16 w-16 text-white/60">
+  {{ partial (printf "icons/categories/%s.html" $icon) . }}
+</div>
