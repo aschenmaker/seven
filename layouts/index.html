@@ -76,7 +76,8 @@
               <div
                 class="h-60 w-full"
                 x-intersect.threshold.70="isLoaded = true;">
-                {{ with resources.Get $post.Params.image }}
+                {{ $img := resources.Get $post.Params.image }}
+                {{ if $img }}
                   <div
                     x-show="!isLoaded"
                     x-cloak
@@ -94,11 +95,13 @@
                   <img
                     x-show="isLoaded"
                     x-cloak
-                    :src="'{{ .Permalink }}'"
+                    :src="'{{ $img.Permalink }}'"
                     :alt="'{{ $post.Title }}'"
                     loading="lazy"
                     decoding="async"
                     class="h-full w-full animate-slideTop rounded-md shadow-[0_5px_15px_rgba(0,0,0,0.35)]" />
+                {{ else }}
+                  {{ partial "placeholder-gradient.html" (dict "title" $post.Title "category" (index $post.Params.categories 0 | default "")) }}
                 {{ end }}
               </div>
             </div>
