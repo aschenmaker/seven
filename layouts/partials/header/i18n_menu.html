@@ -27,12 +27,20 @@
       @click.away="isOpen = false"
       class="absolute -left-5 top-full z-10 mt-3 w-screen max-w-32 overflow-hidden rounded-xl bg-white/95 shadow-lg ring-1 ring-gray-900/5 backdrop-blur-xl dark:bg-gray-800/95">
       <div class="p-2">
+        {{ $page := . }}
         {{ range $.Site.Home.AllTranslations }}
+          {{ $translationURL := .RelPermalink }}
+          {{ $language := .Language.Lang }}
+          {{ range $page.AllTranslations }}
+            {{ if eq .Language.Lang $language }}
+              {{ $translationURL = .RelPermalink }}
+            {{ end }}
+          {{ end }}
           <div
             class="relative rounded-lg px-4 py-2.5 text-sm leading-6 hover:bg-gray-300/30 hover:backdrop-blur-md">
             <a
               class="block font-semibold text-gray-900 hover:text-[--hs-text-color-hover] dark:text-gray-400 dark:hover:text-white"
-              href="{{ .RelPermalink }}"
+              href="{{ $translationURL }}"
               >{{ .Language.LanguageName }}</a
             >
           </div>

@@ -2,7 +2,7 @@
 {{ $pag := .Paginator }}
 {{ if gt $pag.TotalPages 1 }}
   {{ $hadPageNumbers := sub $pag.PageNumber 1 }}
-  {{ $hadTotleOfEles := mul $pag.PageSize $hadPageNumbers }}
+  {{ $hadTotleOfEles := mul $pag.PagerSize $hadPageNumbers }}
 
 
   <div class="mt-5 flex flex-col items-center">
