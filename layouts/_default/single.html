@@ -12,6 +12,7 @@
 {{- end -}}
 {{ define "main" }}
   {{ $metaInfo := .Site.Params.articleMeta }}
+  {{ $seo := partial "seo/data.html" . }}
   {{ $image := resources.Get .Params.image }}
 
   {{ if $image }}
@@ -22,11 +23,11 @@
         class="h-60 w-full object-cover md:h-120"
         src="{{ $image.Permalink }}"
         alt="{{ .Title }}"
+        width="{{ $image.Width }}"
+        height="{{ $image.Height }}"
+        fetchpriority="high"
+        decoding="async"
         srcset="" />
-    </div>
-  {{ else }}
-    <div id="hs-feature" class="h-60 w-full md:h-120">
-      {{- partial "random_feature_img.html" . -}}
     </div>
   {{ end }}
 
@@ -39,7 +40,13 @@
       {{/* Left side */}}
       {{ partial "content_left_section.html" . }}
       {{/* Content */}}
-      <div id="hs-container" class="mx-auto w-full lg:col-span-2 xl:col-span-3">
+      <article
+        id="hs-container"
+        class="mx-auto w-full lg:col-span-2 xl:col-span-3"
+        itemscope
+        itemtype="https://schema.org/{{ $seo.schemaType }}">
+        <link itemprop="mainEntityOfPage" href="{{ $seo.canonical }}" />
+        <meta itemprop="dateModified" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" />
         <div class="py-5 md:px-1 lg:px-5">
           <div class="flex w-full flex-col">
             <div
@@ -58,13 +65,20 @@
             </div>
             <h1
               id="hs-content-title"
+              itemprop="headline"
               class="hs-content-title py-1 text-start text-3xl font-bold tracking-wide text-black dark:text-white lg:text-4xl">
               {{ .Title }}
             </h1>
 
             <div
               class="hs-content-meta flex flex-row flex-wrap items-center space-x-1 pb-1 pt-3.5 text-xs font-extralight tracking-wide text-gray-500/90 dark:text-gray-600">
-              <span>{{ .Date.Format "2006/01/02" }}</span>
+              <time itemprop="datePublished" datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
+                {{ .Date.Format "2006/01/02" }}
+              </time>
+              {{ with $seo.authorName }}
+                <div class="h-1 w-1 rounded-full bg-red-700 dark:bg-red-700/50"></div>
+                <a href="{{ $seo.authorURL }}" rel="author" itemprop="author" class="hover:text-[--hs-text-color-hover] hover:underline hover:underline-offset-4">{{ . }}</a>
+              {{ end }}
               <div
                 class="h-1 w-1 rounded-full bg-red-700 dark:bg-red-700/50"></div>
               <span>{{- .WordCount -}}&nbsp;{{ T "article.words" }}</span>
@@ -140,6 +154,7 @@
 
           <div
             id="hs-content"
+            itemprop="articleBody"
             class="hs-content format mx-auto mt-2 max-w-none dark:format-invert md:format-base format-figure:flex format-figure:flex-col format-figure:items-center format-img:cursor-zoom-in dark:text-gray-300 lg:mt-11">
             {{ .Content }}
           </div>
@@ -162,7 +177,7 @@
             </span>
           </div>
         </div>
-      </div>
+      </article>
       {{/* Right side */}}
       {{ partial "content_right_section.html" . }}
     </div>

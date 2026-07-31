@@ -211,7 +211,7 @@
               <template x-if="page.images && page.images.length > 0">
                 <div class="mb-3 flex gap-2 overflow-x-auto">
                   <template x-for="image in page.images">
-                    <img :src="image" class="h-32 w-auto rounded-lg object-cover" :alt="page.title || '{{ T "thought.title" | default "Thought image" }}'" loading="lazy" />
+                    <img :src="image" class="h-32 w-auto rounded-lg object-cover" :alt="page.title" loading="lazy" decoding="async" />
                   </template>
                 </div>
               </template>
@@ -222,6 +222,20 @@
           </template>
         </div>
       </template>
+
+      <noscript>
+        <ol class="space-y-8">
+          {{ range first (.Site.Params.thought.itemsPerPage | default 10) $allThoughtPages }}
+            <li>
+              <article>
+                <time datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">{{ .Date.Format "2006-01-02 15:04" }}</time>
+                <h2><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+                <div>{{ .Content }}</div>
+              </article>
+            </li>
+          {{ end }}
+        </ol>
+      </noscript>
 
       {{/* 分页导航 */}}
       <nav class="mt-8 flex justify-center gap-2" x-show="!selectedDate && totalPages > 1" x-cloak>

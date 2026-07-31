@@ -1,48 +1,185 @@
-{{- /*
-  Schema.org JSON-LD Structured Data template
-  Generates structured data for Google Rich Results
-*/ -}}
+{{- $page := .Page -}}
+{{- $seo := .SEO -}}
+{{- $graph := slice -}}
 
-{{- /* WebSite Schema with SearchAction */ -}}
-{{- $searchTarget := printf "%ssearch?q={search_term_string}" .Site.BaseURL -}}
-{{- $website := dict "@context" "https://schema.org" "@type" "WebSite" "@id" (printf "%s#website" .Site.BaseURL) "name" .Site.Title "url" .Site.BaseURL "potentialAction" (dict "@type" "SearchAction" "target" (dict "@type" "EntryPoint" "urlTemplate" $searchTarget) "query-input" "required name=search_term_string") -}}
-{{- printf "<script type=\"application/ld+json\">%s</script>" ($website | jsonify) | safeHTML -}}
-
-{{- /* Organization Schema */ -}}
-{{- with .Site.Params.seo.organization }}
-{{- $org := dict "@context" "https://schema.org" "@type" "Organization" "@id" (printf "%s#organization" .url) "name" .name "url" .url "logo" .logo "sameAs" .sameAs -}}
-{{- printf "<script type=\"application/ld+json\">%s</script>" ($org | jsonify) | safeHTML -}}
+{{- $publisherID := printf "%s#publisher" $seo.publisherURL -}}
+{{- $publisher := dict
+  "@type" $seo.publisherType
+  "@id" $publisherID
+  "name" $seo.publisherName
+  "url" $seo.publisherURL
+-}}
+{{- with $seo.publisherLogo -}}
+  {{- $publisher = merge $publisher (dict "logo" (dict "@type" "ImageObject" "url" .)) -}}
 {{- end -}}
+{{- with $seo.publisherSameAs -}}
+  {{- $publisher = merge $publisher (dict "sameAs" .) -}}
+{{- end -}}
+{{- $graph = $graph | append $publisher -}}
 
-{{- /* BreadcrumbList Schema */ -}}
-{{- $breadcrumbs := slice -}}
+{{- $websiteID := printf "%s#website" $page.Site.Home.Permalink -}}
+{{- $website := dict
+  "@type" "WebSite"
+  "@id" $websiteID
+  "name" $page.Site.Title
+  "url" $page.Site.Home.Permalink
+  "description" ($page.Site.Params.description | default $seo.description)
+  "inLanguage" $page.Site.Language.LanguageCode
+  "publisher" (dict "@id" $publisherID)
+-}}
+{{- with $page.Site.Params.seo.search_url -}}
+  {{- $searchTarget := . | absURL -}}
+  {{- $website = merge $website (dict "potentialAction" (dict
+    "@type" "SearchAction"
+    "target" (dict "@type" "EntryPoint" "urlTemplate" $searchTarget)
+    "query-input" "required name=search_term_string"
+  )) -}}
+{{- end -}}
+{{- $graph = $graph | append $website -}}
+
+{{- $breadcrumbID := printf "%s#breadcrumb" $seo.canonical -}}
+{{- $breadcrumbItems := slice -}}
 {{- $position := 1 -}}
-{{- range .Ancestors }}
-  {{- if .IsPage }}
-    {{- $breadcrumbs = $breadcrumbs | append (dict "@type" "ListItem" "position" $position "name" .Title "item" .Permalink) -}}
+{{- if not $page.IsHome -}}
+  {{- range $page.Ancestors.Reverse -}}
+    {{- $breadcrumbItems = $breadcrumbItems | append (dict
+      "@type" "ListItem"
+      "position" $position
+      "name" (.LinkTitle | plainify)
+      "item" .Permalink
+    ) -}}
     {{- $position = add $position 1 -}}
-  {{- end }}
-{{- end }}
-{{- if gt (len $breadcrumbs) 0 }}
-{{- $breadcrumbs = $breadcrumbs | append (dict "@type" "ListItem" "position" $position "name" .Title "item" .Permalink) -}}
-{{- $bc := dict "@context" "https://schema.org" "@type" "BreadcrumbList" "itemListElement" $breadcrumbs -}}
-{{- printf "<script type=\"application/ld+json\">%s</script>" ($bc | jsonify) | safeHTML -}}
+  {{- end -}}
+  {{- $breadcrumbItems = $breadcrumbItems | append (dict
+    "@type" "ListItem"
+    "position" $position
+    "name" $seo.pageTitle
+    "item" $seo.canonical
+  ) -}}
+  {{- $graph = $graph | append (dict
+    "@type" "BreadcrumbList"
+    "@id" $breadcrumbID
+    "itemListElement" $breadcrumbItems
+  ) -}}
 {{- end -}}
 
-{{- /* BlogPosting Schema for articles */ -}}
-{{- if and .IsPage (eq .Kind "page") }}
-{{- $image := "" -}}
-{{- with resources.Get .Params.image }}{{ $image = .Permalink }}{{- end -}}
-{{- with .Params.featuredImage }}{{ $image = . | absURL }}{{- end -}}
-{{- $author := or .Params.author .Site.Params.seo.default_author .Site.Params.author -}}
-{{- $blog := dict "@context" "https://schema.org" "@type" "BlogPosting" "@id" .Permalink "headline" .Title "image" $image "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00") "author" (dict "@type" "Person" "name" $author) "publisher" (dict "@type" "Organization" "name" .Site.Title "logo" (dict "@type" "ImageObject" "url" (.Site.Params.seo.social_image | absURL))) "description" (.Description | default .Summary | plainify) "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "articleSection" (index .Params.categories 0 | default "") "keywords" (delimit (.Params.tags | default slice) ", ") -}}
-{{- printf "<script type=\"application/ld+json\">%s</script>" ($blog | jsonify) | safeHTML -}}
+{{- $webPageID := printf "%s#webpage" $seo.canonical -}}
+{{- $webPageType := "WebPage" -}}
+{{- if not $page.IsPage -}}
+  {{- $webPageType = "CollectionPage" -}}
+{{- end -}}
+{{- $webPage := dict
+  "@type" $webPageType
+  "@id" $webPageID
+  "url" $seo.canonical
+  "name" $seo.pageTitle
+  "description" $seo.description
+  "isPartOf" (dict "@id" $websiteID)
+  "inLanguage" $page.Site.Language.LanguageCode
+-}}
+{{- if not $page.IsHome -}}
+  {{- $webPage = merge $webPage (dict "breadcrumb" (dict "@id" $breadcrumbID)) -}}
+{{- end -}}
+{{- with $seo.image -}}
+  {{- $webPage = merge $webPage (dict "primaryImageOfPage" (dict "@type" "ImageObject" "url" . "caption" $seo.imageAlt)) -}}
 {{- end -}}
 
-{{- /* SocialMediaPosting Schema for thought pages */ -}}
-{{- if and .IsPage (eq .Section "thought") }}
-{{- $author := or .Params.author .Site.Params.seo.default_author .Site.Params.author -}}
-{{- $thought := dict "@context" "https://schema.org" "@type" "SocialMediaPosting" "@id" .Permalink "headline" .Title "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00") "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00") "author" (dict "@type" "Person" "name" $author) "description" (.Description | default .Summary | plainify) "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink) "articleBody" (.Plain | printf "%s" | truncate 5000) -}}
-{{- with .Params.location }}{{ $thought = merge $thought (dict "contentLocation" .) }}{{- end -}}
-{{- printf "<script type=\"application/ld+json\">%s</script>" ($thought | jsonify) | safeHTML -}}
+{{- if $page.IsPage -}}
+  {{- $authorID := printf "%s#author" $seo.authorURL -}}
+  {{- $author := dict "@type" "Person" "@id" $authorID "name" $seo.authorName "url" $seo.authorURL -}}
+  {{- with $seo.authorSameAs -}}
+    {{- $author = merge $author (dict "sameAs" .) -}}
+  {{- end -}}
+  {{- $graph = $graph | append $author -}}
+
+  {{- $articleSection := $page.Section | humanize -}}
+  {{- with $page.Params.categories -}}
+    {{- if reflect.IsSlice . -}}
+      {{- $articleSection = index . 0 -}}
+    {{- else -}}
+      {{- $articleSection = . -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $about := slice -}}
+  {{- range $seo.keywords -}}
+    {{- $about = $about | append (dict "@type" "Thing" "name" .) -}}
+  {{- end -}}
+  {{- $mentions := slice -}}
+  {{- with $page.Params.mentions -}}
+    {{- $values := . -}}
+    {{- if not (reflect.IsSlice $values) -}}
+      {{- $values = slice $values -}}
+    {{- end -}}
+    {{- range $values -}}
+      {{- $mentions = $mentions | append (dict "@type" "Thing" "name" .) -}}
+    {{- end -}}
+  {{- end -}}
+
+  {{- $bodyLimit := $page.Site.Params.seo.schema_article_body_limit | default 10000 -}}
+  {{- $articleBody := $page.Plain | htmlUnescape | strings.TrimSpace -}}
+  {{- if and (gt $bodyLimit 0) (gt (len $articleBody) $bodyLimit) -}}
+    {{- $articleBody = $articleBody | truncate $bodyLimit -}}
+  {{- end -}}
+  {{- $articleID := printf "%s#article" $seo.canonical -}}
+  {{- $article := dict
+    "@type" $seo.schemaType
+    "@id" $articleID
+    "url" $seo.canonical
+    "headline" $seo.pageTitle
+    "description" $seo.description
+    "datePublished" ($page.PublishDate.Format "2006-01-02T15:04:05Z07:00")
+    "dateModified" ($page.Lastmod.Format "2006-01-02T15:04:05Z07:00")
+    "author" (dict "@id" $authorID)
+    "publisher" (dict "@id" $publisherID)
+    "mainEntityOfPage" (dict "@id" $webPageID)
+    "isPartOf" (dict "@id" $websiteID)
+    "inLanguage" $page.Site.Language.LanguageCode
+    "articleSection" $articleSection
+    "articleBody" $articleBody
+    "wordCount" $page.WordCount
+  -}}
+  {{- with $seo.image -}}
+    {{- $imageObject := dict "@type" "ImageObject" "url" . "caption" $seo.imageAlt -}}
+    {{- with $seo.imageWidth }}{{ $imageObject = merge $imageObject (dict "width" .) }}{{ end -}}
+    {{- with $seo.imageHeight }}{{ $imageObject = merge $imageObject (dict "height" .) }}{{ end -}}
+    {{- $article = merge $article (dict "image" $imageObject) -}}
+  {{- end -}}
+  {{- with $seo.keywords }}
+    {{- $article = merge $article (dict "keywords" . "about" $about) -}}
+  {{- end -}}
+  {{- with $mentions }}
+    {{- $article = merge $article (dict "mentions" .) -}}
+  {{- end -}}
+  {{- with $page.Params.citations }}
+    {{- $article = merge $article (dict "citation" .) -}}
+  {{- end -}}
+  {{- with $page.Params.location }}
+    {{- $article = merge $article (dict "contentLocation" (dict "@type" "Place" "name" .)) -}}
+  {{- end -}}
+  {{- $webPage = merge $webPage (dict "mainEntity" (dict "@id" $articleID)) -}}
+  {{- $graph = $graph | append $article -}}
+{{- else -}}
+  {{- $listPages := $page.RegularPages -}}
+  {{- with $seo.pager -}}
+    {{- $listPages = .Pages -}}
+  {{- end -}}
+  {{- $listItems := slice -}}
+  {{- range $index, $item := first 50 $listPages -}}
+    {{- $listItems = $listItems | append (dict
+      "@type" "ListItem"
+      "position" (add $index 1)
+      "url" $item.Permalink
+      "name" ($item.LinkTitle | plainify)
+    ) -}}
+  {{- end -}}
+  {{- if $listItems -}}
+    {{- $webPage = merge $webPage (dict "mainEntity" (dict
+      "@type" "ItemList"
+      "itemListElement" $listItems
+    )) -}}
+  {{- end -}}
 {{- end -}}
+
+{{- $graph = $graph | append $webPage -}}
+{{- printf "<script type=\"application/ld+json\">%s</script>" (dict "@context" "https://schema.org" "@graph" $graph | jsonify) | safeHTML -}}

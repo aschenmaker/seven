@@ -3,7 +3,7 @@
   class="items-stretch"
   x-intersect.threshold.30="isLoaded = true">
   <div x-show="!isLoaded" x-cloak class="h-56 w-full bg-transparent"></div>
-  <div
+  <article
     x-show="isLoaded"
     x-cloak
     class="group h-full animate-slideTop overflow-hidden rounded-md bg-white/50 shadow-[0_7px_29px_0_rgba(100,100,111,0.2)] backdrop-blur-md transition hover:shadow-md dark:bg-gray-800/70 dark:shadow-[0_5px_15px_rgba(0,0,0,0.35)]">
@@ -28,16 +28,15 @@
     </div>
 
     <div class="px-4 py-6 sm:p-6">
-      <p class="hs-content-meta block text-xs text-gray-600 dark:text-gray-400">
+      <time datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}" class="hs-content-meta block text-xs text-gray-600 dark:text-gray-400">
         {{ .Date.Format "2006/01/02" }}
-      </p>
+      </time>
 
-      <a href="{{ .Permalink }}">
-        <p
-          class="hs-content-title mt-2 text-lg text-gray-900 group-hover:text-[--hs-text-color-hover] dark:text-gray-300">
+      <h2>
+        <a href="{{ .Permalink }}" class="hs-content-title mt-2 block text-lg text-gray-900 group-hover:text-[--hs-text-color-hover] dark:text-gray-300">
           {{ .Title }}
-        </p>
-      </a>
+        </a>
+      </h2>
     </div>
-  </div>
+  </article>
 </li>

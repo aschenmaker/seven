@@ -1,0 +1,10 @@
+User-agent: *
+Allow: /
+{{- range .Site.Params.seo.robots.disallow }}
+Disallow: {{ . }}
+{{- end }}
+
+Sitemap: {{ "sitemap.xml" | absURL }}
+{{- range .Site.Params.seo.robots.additional_sitemaps }}
+Sitemap: {{ . | absURL }}
+{{- end }}

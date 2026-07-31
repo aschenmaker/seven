@@ -1,0 +1,45 @@
+# {{ .Site.Title }}
+
+> {{ .Site.Params.description | plainify | htmlUnescape | strings.TrimSpace }}
+
+- Canonical site: {{ .Site.Home.Permalink }}
+- Language: {{ .Site.Language.LanguageCode }}
+{{- with .Site.Params.seo.author.name }}
+- Author: {{ . }}{{ with $.Site.Params.seo.author.url }} ({{ . | absURL }}){{ end }}
+{{- end }}
+{{- with .Site.Params.seo.publisher.name }}
+- Publisher: {{ . }}{{ with $.Site.Params.seo.publisher.url }} ({{ . | absURL }}){{ end }}
+{{- end }}
+
+{{- with .Site.Params.seo.llms_description }}
+## About
+
+{{ . | plainify | htmlUnescape | strings.TrimSpace }}
+{{- end }}
+
+## Primary sections
+
+{{- range .Site.Sections.ByTitle }}
+{{- if not (.Params.noindex | default false) }}
+- [{{ .LinkTitle | plainify }}]({{ .Permalink }}){{ with .Description }}: {{ . | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace }}{{ else with .Plain }}: {{ . | replaceRE "\\s+" " " | truncate 180 }}{{ end }}
+{{- end }}
+{{- end }}
+
+## Recent content
+
+{{- $limit := .Site.Params.seo.llms_recent_limit | default 50 }}
+{{- range first $limit .Site.RegularPages.ByLastmod.Reverse }}
+{{- if not (.Params.noindex | default false) }}
+### [{{ .LinkTitle | plainify }}]({{ .Permalink }})
+
+- Published: {{ .PublishDate.Format "2006-01-02" }}
+- Updated: {{ .Lastmod.Format "2006-01-02" }}
+- Section: {{ .Section | humanize }}
+{{- with .Params.tags }}
+- Topics: {{ delimit . ", " }}
+{{- end }}
+
+{{ .Description | default .Summary | plainify | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace | truncate 240 }}
+
+{{- end }}
+{{- end }}

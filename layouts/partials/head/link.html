@@ -1,33 +1,50 @@
+{{- $page := .Page -}}
+{{- $seo := .SEO -}}
+
 <!-- favicon -->
-{{- if not .Site.Params.app.noFavicon -}}
-  {{- with .Site.Params.app.svgFavicon -}}
-    <link rel="icon" href="{{ . }}" />
+{{- if not $page.Site.Params.app.noFavicon -}}
+  {{- with $page.Site.Params.app.svgFavicon -}}
+    <link rel="icon" href="{{ . | relURL }}" />
   {{- else -}}
-    <link rel="shortcut icon" type="image/x-icon" href="/favicon.ico" />
-    <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32x32.png" />
-    <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16x16.png" />
+    <link rel="shortcut icon" type="image/x-icon" href="{{ "favicon.ico" | relURL }}" />
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ "favicon-32x32.png" | relURL }}" />
+    <link rel="icon" type="image/png" sizes="16x16" href="{{ "favicon-16x16.png" | relURL }}" />
   {{- end -}}
-  <link rel="apple-touch-icon" sizes="180x180" href="/apple-touch-icon.png" />
-  {{- with .Site.Params.app.iconColor -}}
-    <link rel="mask-icon" href="/safari-pinned-tab.svg" color="{{ . }}" />
+  <link rel="apple-touch-icon" sizes="180x180" href="{{ "apple-touch-icon.png" | relURL }}" />
+  {{- with $page.Site.Params.app.iconColor -}}
+    <link rel="mask-icon" href="{{ "safari-pinned-tab.svg" | relURL }}" color="{{ . }}" />
   {{- end -}}
-  {{- if eq .Site.Params.enablePWA true -}}
-    <link rel="manifest" href="/site.webmanifest" />
+  {{- if eq $page.Site.Params.enablePWA true -}}
+    <link rel="manifest" href="{{ "site.webmanifest" | relURL }}" />
   {{- end -}}
 {{- end -}}
 
 {{- /* Canonical URL */ -}}
-<link rel="canonical" href="{{ .Permalink }}" />
+<link rel="canonical" href="{{ $seo.canonical }}" />
 
-{{- /* Pagination prev/next for paginated list pages only */ -}}
-{{- if or .IsHome (eq .Kind "section") (eq .Kind "taxonomy") (eq .Kind "term") -}}
-  {{- with .Paginator }}
-    {{- if .HasPrev }}
-      <link rel="prev" href="{{ .Prev.URL }}" />
-    {{- end -}}
-    {{- if .HasNext }}
-      <link rel="next" href="{{ .Next.URL }}" />
-    {{- end -}}
+{{- /* Language alternatives. Paginated URLs are omitted to avoid mismatched page counts. */ -}}
+{{- if or (not $seo.pager) (eq $seo.pager.PageNumber 1) -}}
+  {{- range $page.AllTranslations -}}
+    <link rel="alternate" hreflang="{{ .Language.LanguageCode }}" href="{{ .Permalink }}" />
+  {{- end -}}
+  {{- $defaultLanguage := $page.Sites.Default.Language.Lang -}}
+  {{- range where $page.AllTranslations "Language.Lang" $defaultLanguage -}}
+    <link rel="alternate" hreflang="x-default" href="{{ .Permalink }}" />
+  {{- end -}}
+{{- end -}}
+
+{{- /* Feed discovery */ -}}
+{{- with $page.OutputFormats.Get "rss" -}}
+  <link rel="alternate" type="application/rss+xml" title="{{ $page.Site.Title }} RSS" href="{{ .Permalink }}" />
+{{- end -}}
+
+{{- /* Pagination prev/next */ -}}
+{{- with $seo.pager -}}
+  {{- if .HasPrev -}}
+    <link rel="prev" href="{{ .Prev.URL | absURL }}" />
+  {{- end -}}
+  {{- if .HasNext -}}
+    <link rel="next" href="{{ .Next.URL | absURL }}" />
   {{- end -}}
 {{- end -}}
 
@@ -44,7 +61,7 @@
 {{ end }}
 
 {{ $opts := dict "inlineImports" true }}
-{{ if and .Site.Params.search.enable .Site.Params.search.algolia.app_id }}
+{{ if and $page.Site.Params.search.enable $page.Site.Params.search.algolia.app_id }}
   <!-- algoria css -->
   <link
     rel="stylesheet"
@@ -67,7 +84,7 @@
 
 
 <!-- comments -->
-{{ if and .Site.Params.comment.enable .Site.Params.comment.waline.enable }}
+{{ if and $page.Site.Params.comment.enable $page.Site.Params.comment.waline.enable }}
   {{ with resources.Get "css/waline.css" | postCSS $opts }}
     {{ if hugo.IsDevelopment }}
       <link rel="stylesheet" href="{{ .RelPermalink }}" />

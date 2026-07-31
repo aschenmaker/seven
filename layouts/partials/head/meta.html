@@ -1,41 +1,28 @@
+{{- $page := .Page -}}
+{{- $seo := .SEO -}}
 <meta
   name="application-name"
-  content="{{ .Site.Params.app.title | default .Site.Title }}" />
+  content="{{ $page.Site.Params.app.title | default $page.Site.Title }}" />
 <meta
   name="apple-mobile-web-app-title"
-  content="{{ .Site.Params.app.title | default .Site.Title }}" />
+  content="{{ $page.Site.Params.app.title | default $page.Site.Title }}" />
 
-{{ if .Params.title }}
-  <meta name="title" content="{{ .Params.title }}" />
-{{ else }}
-  <meta name="title" content="{{ .Title }}" />
-{{ end }}
-
-{{ if .Params.description }}
-  <meta name="description" content="{{ .Params.description }}" />
-{{ else }}
-  <meta name="description" content="{{ .Site.Params.description }}" />
-{{ end }}
+<meta name="description" content="{{ $seo.description }}" />
 
 {{- /* Author */ -}}
-{{- $author := or .Params.author .Site.Params.seo.default_author .Site.Params.author -}}
-{{- if $author }}
-  <meta name="author" content="{{ $author }}" />
+{{- with $seo.authorName }}
+  <meta name="author" content="{{ . }}" />
 {{- end -}}
 
 {{- /* Keywords */ -}}
-{{- $keywords := "" -}}
-{{- if .IsPage -}}
-  {{- $keywords = delimit (.Params.tags | default slice) ", " -}}
-{{- end -}}
-{{- if $keywords }}
-  <meta name="keywords" content="{{ $keywords }}" />
+{{- with $seo.keywords }}
+  <meta name="keywords" content="{{ delimit . ", " }}" />
 {{- end -}}
 
 {{- /* Robots */ -}}
-{{- $robots := or .Params.robots "index, follow" -}}
-<meta name="robots" content="{{ $robots }}" />
+<meta name="robots" content="{{ $seo.robots }}" />
+<meta name="googlebot" content="{{ $seo.robots }}" />
 
-{{- with .Site.Params.app.themeColor -}}
+{{- with $page.Site.Params.app.themeColor -}}
   <meta name="theme-color" content="{{ . }}" />
 {{- end -}}

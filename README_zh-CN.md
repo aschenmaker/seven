@@ -123,6 +123,8 @@ npm install
 
 请参考 [Hugo 部署文档](https://gohugo.io/hosting-and-deployment/)
 
+SEO、结构化数据与生成式引擎内容发现配置参见 [docs/seo-geo.md](./docs/seo-geo.md)。
+
 ### 部署到 `Netlify` 例子：
 
 1. 在站点上创建 `netlify.toml` 文件，并赋值以下内容：

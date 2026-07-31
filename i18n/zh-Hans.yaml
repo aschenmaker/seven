@@ -15,6 +15,7 @@ article:
   minutes: "分钟"
   visits: "阅读量"
   comments: "评论数"
+  feature_image: "%s 的特色图片"
 
 toc:
   title: "目录"
@@ -37,6 +38,7 @@ thought:
   less: "较少"
   more: "较多"
   items: "条更新"
+  title: "说说图片"
 
 pagination:
   thoughts_count: "的说说 ({count}条)"
@@ -47,8 +49,6 @@ pagination:
 
 skip_link: "跳到主要内容"
 
-thought:
-  title: "说说图片"
-
-article:
-  feature_image: "%s 的特色图片"
+seo:
+  page_label: "第 {{ .Number }} 页"
+  pagination: "分页导航"

@@ -1,5 +1,6 @@
 {{ define "main" }}
   <section class="mx-auto w-full grow">
+    <h1 class="sr-only">{{ .Title }}</h1>
     <div class="mx-auto flex w-full flex-col p-4 md:max-w-screen-md">
       {{ $pages := where (where .Site.Pages "IsPage" true) "Section" "!=" "thought" }}
       {{ range ($pages.GroupByDate "2006") }}

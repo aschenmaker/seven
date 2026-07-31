@@ -123,6 +123,8 @@ npm install
 
 Please refer to the [Hugo Deployment Documentation](https://gohugo.io/hosting-and-deployment/)
 
+SEO, structured data, and generative-engine discovery configuration is documented in [docs/seo-geo.md](./docs/seo-geo.md).
+
 ### Example of deploying to `Netlify`:
 
 1. Create a `netlify.toml` file in your site with the following content:

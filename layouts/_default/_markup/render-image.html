@@ -4,7 +4,8 @@
       class="data-image"
       src="{{ .Destination | safeURL }}"
       alt="{{ .Text }}"
-      loading="lazy" />
+      loading="lazy"
+      decoding="async" />
     <figcaption>{{ with .Title | safeHTML }}{{ . }}{{ end }}</figcaption>
   </figure>
 {{ else }}
@@ -12,5 +13,6 @@
     class="data-image"
     src="{{ .Destination | safeURL }}"
     alt="{{ .Text }}"
-    loading="lazy" />
+    loading="lazy"
+    decoding="async" />
 {{ end }}

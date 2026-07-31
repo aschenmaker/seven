@@ -5,11 +5,12 @@ defaultContentLanguage = "zh-hans"
 
 enableGitInfo = true
 enableEmoji = true
+enableRobotsTXT = true
 
 theme = "seven"
 
 [pagination]
-  pagerSize = 18
+  pagerSize = 5
 
 [mediaTypes]
   [mediaTypes."application/x-ndjson"]
@@ -19,9 +20,14 @@ theme = "seven"
   [outputFormats.ndjson]
     mediaType = "application/x-ndjson"
     isPlainText = true
+  [outputFormats.LLMS]
+    mediaType = "text/plain"
+    baseName = "llms"
+    isPlainText = true
+    notAlternative = true
 
 [outputs]
-  home = ["HTML", "ndjson"]
+  home = ["HTML", "RSS", "ndjson", "LLMS"]
 
 [markup]
   [markup.highlight]

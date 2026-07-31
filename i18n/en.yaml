@@ -15,6 +15,7 @@ article:
   minutes: "mins"
   visits: "visits"
   comments: "comments"
+  feature_image: "Feature image for %s"
 
 toc:
   title: "In this article"
@@ -37,6 +38,7 @@ thought:
   less: "Less"
   more: "More"
   items: "updates"
+  title: "Thought image"
 
 pagination:
   thoughts_count: "thoughts ({count})"
@@ -47,8 +49,6 @@ pagination:
 
 skip_link: "Skip to main content"
 
-thought:
-  title: "Thought image"
-
-article:
-  feature_image: "Feature image for %s"
+seo:
+  page_label: "Page {{ .Number }}"
+  pagination: "Pagination"

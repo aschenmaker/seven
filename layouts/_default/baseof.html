@@ -1,5 +1,6 @@
+{{- $seo := partial "seo/data.html" . -}}
 <!doctype html>
-<html lang="{{ .Site.LanguageCode }}">
+<html lang="{{ .Site.Language.LanguageCode }}" dir="{{ .Site.Language.LanguageDirection | default "ltr" }}">
   <head>
     <meta charset="utf-8" />
     <meta
@@ -8,30 +9,20 @@
       content="width=device-width, initial-scale=1.0" />
     <title>
       {{ block "title" . }}
-        {{- if .IsHome -}}
-          {{ .Site.Title }}
-        {{- else -}}
-          {{ if .Data.Plural }}
-            {{ .Title }} - {{ .Data.Plural }} |
-            {{ .Site.Title }}
-          {{ else }}
-            {{ .Type }} |
-            {{ .Site.Title }}
-          {{ end }}
-        {{- end -}}
+        {{- (partial "seo/data.html" .).documentTitle -}}
       {{ end }}
     </title>
 
-    {{- partial "head/meta.html" . -}}
+    {{- partial "head/meta.html" (dict "Page" . "SEO" $seo) -}}
     {{- block "extra_meta" . }}{{- end }}
     {{- partial "head/hook_before_link.html" . -}}
-    {{- partial "head/link.html" . -}}
-    {{- partial "head/opengraph.html" . -}}
+    {{- partial "head/link.html" (dict "Page" . "SEO" $seo) -}}
+    {{- partial "head/opengraph.html" (dict "Page" . "SEO" $seo) -}}
     {{- block "extra_link" . }}{{- end }}
     {{- partial "head/hook_after_link.html" . -}}
     {{- partial "head/script.html" . -}}
     {{- block "extra_script". }}{{- end }}
-    {{- partial "seo/schema-org.html" . -}}
+    {{- partial "seo/schema-org.html" (dict "Page" . "SEO" $seo) -}}
 
 
     <style>

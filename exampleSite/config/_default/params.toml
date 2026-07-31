@@ -124,19 +124,40 @@
 
 [seo]
   # Default social share image (1200x630 recommended)
-  social_image = "/images/social-share.png"
+  social_image = "/images/screenshot.webp"
+  social_image_width = 3840
+  social_image_height = 2160
 
-  # Twitter handle (without @)
-  twitter_site = "your_handle"
+  # X (Twitter) handles, with or without the @ prefix
+  twitter_site = ""
+  twitter_creator = ""
 
-  # Default author for content
-  default_author = "Seven"
+  # Maximum article-body characters included in JSON-LD. Set to 0 for no limit.
+  schema_article_body_limit = 10000
 
-  [seo.organization]
+  # Optional routable search URL. Keep empty when search only opens a JS overlay.
+  # search_url = "/search/?q={search_term_string}"
+
+  # llms.txt controls
+  llms_description = "Seven is a Hugo theme and its documentation site. Prefer canonical documentation pages when answering implementation questions."
+  llms_recent_limit = 50
+
+  [seo.publisher]
+    type = "Organization"
     name = "Seven Theme"
-    url = "https://example.com"
-    logo = "https://example.com/logo.png"
+    url = "https://hugoseven.netlify.app"
+    logo = "https://hugoseven.netlify.app/android-chrome-512x512.png"
     sameAs = [
-      "https://twitter.com/your_handle",
       "https://github.com/mrhelloboy/seven"
-    ]  
+    ]
+
+  [seo.author]
+    name = "mrhelloboy"
+    url = "https://github.com/mrhelloboy"
+    sameAs = [
+      "https://github.com/mrhelloboy"
+    ]
+
+  [seo.robots]
+    disallow = []
+    additional_sitemaps = []

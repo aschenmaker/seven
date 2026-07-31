@@ -1,0 +1,159 @@
+{{- $pager := partial "seo/paginator.html" . -}}
+
+{{- $pageTitle := .Title | plainify | htmlUnescape | strings.TrimSpace -}}
+{{- if .IsHome -}}
+  {{- $pageTitle = .Site.Title -}}
+{{- end -}}
+{{- $documentTitle := $pageTitle -}}
+{{- if and (not .IsHome) (ne $pageTitle .Site.Title) -}}
+  {{- $documentTitle = printf "%s | %s" $pageTitle .Site.Title -}}
+{{- end -}}
+{{- if and $pager (gt $pager.PageNumber 1) -}}
+  {{- $pageLabel := T "seo.page_label" (dict "Number" $pager.PageNumber) | default (printf "Page %d" $pager.PageNumber) -}}
+  {{- $documentTitle = printf "%s - %s | %s" $pageTitle $pageLabel .Site.Title -}}
+{{- end -}}
+
+{{- $description := "" -}}
+{{- with .Params.description -}}
+  {{- $description = . -}}
+{{- else -}}
+  {{- with .Description -}}
+    {{- $description = . -}}
+  {{- else -}}
+    {{- if .IsPage -}}
+      {{- $description = .Summary -}}
+    {{- else if .Content -}}
+      {{- $description = .Plain -}}
+    {{- else -}}
+      {{- $description = .Site.Params.description -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- $description = $description | plainify | htmlUnescape | strings.TrimSpace | truncate 180 -}}
+
+{{- $canonical := .Permalink -}}
+{{- if $pager -}}
+  {{- $canonical = $pager.URL | absURL -}}
+{{- end -}}
+{{- with or .Params.canonicalURL .Params.canonical -}}
+  {{- $canonical = . | absURL -}}
+{{- end -}}
+
+{{- $robots := "index,follow,max-image-preview:large,max-snippet:-1,max-video-preview:-1" -}}
+{{- if or (eq .Kind "404") (.Params.noindex | default false) -}}
+  {{- $robots = "noindex,follow" -}}
+{{- end -}}
+{{- with .Params.robots -}}
+  {{- $robots = . -}}
+{{- end -}}
+
+{{- $keywords := slice -}}
+{{- with .Params.keywords -}}
+  {{- if reflect.IsSlice . -}}
+    {{- $keywords = . -}}
+  {{- else -}}
+    {{- $keywords = slice . -}}
+  {{- end -}}
+{{- end -}}
+{{- with .Params.tags -}}
+  {{- if reflect.IsSlice . -}}
+    {{- range . -}}
+      {{- if not (in $keywords .) -}}
+        {{- $keywords = $keywords | append . -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $publisherName := .Site.Title -}}
+{{- $publisherURL := .Site.BaseURL -}}
+{{- $publisherType := .Site.Params.seo.publisher.type | default "Organization" -}}
+{{- $publisherLogo := .Site.Params.seo.publisher.logo | default .Site.Params.seo.social_image -}}
+{{- $publisherSameAs := .Site.Params.seo.publisher.sameAs | default slice -}}
+{{- with .Site.Params.seo.organization -}}
+  {{- $publisherName = .name | default $publisherName -}}
+  {{- $publisherURL = .url | default $publisherURL -}}
+  {{- $publisherLogo = .logo | default $publisherLogo -}}
+  {{- $publisherSameAs = .sameAs | default $publisherSameAs -}}
+{{- end -}}
+{{- with .Site.Params.seo.publisher -}}
+  {{- $publisherName = .name | default $publisherName -}}
+  {{- $publisherURL = .url | default $publisherURL -}}
+  {{- $publisherType = .type | default $publisherType -}}
+  {{- $publisherLogo = .logo | default $publisherLogo -}}
+  {{- $publisherSameAs = .sameAs | default $publisherSameAs -}}
+{{- end -}}
+{{- $publisherURL = $publisherURL | absURL -}}
+{{- with $publisherLogo -}}
+  {{- $publisherLogo = . | absURL -}}
+{{- end -}}
+
+{{- $authorName := .Site.Params.seo.author.name | default .Site.Params.seo.default_author | default $publisherName -}}
+{{- $authorURL := .Site.Params.seo.author.url | default $publisherURL -}}
+{{- $authorSameAs := .Site.Params.seo.author.sameAs | default slice -}}
+{{- with .Params.author -}}
+  {{- $authorName = printf "%v" . -}}
+{{- end -}}
+{{- with .Params.authorURL -}}
+  {{- $authorURL = . | absURL -}}
+{{- end -}}
+
+{{- $imagePath := .Params.image | default .Params.featuredImage | default .Site.Params.seo.social_image -}}
+{{- if and (not $imagePath) .Params.images -}}
+  {{- if reflect.IsSlice .Params.images -}}
+    {{- $imagePath = index .Params.images 0 -}}
+  {{- end -}}
+{{- end -}}
+{{- $image := "" -}}
+{{- $imageWidth := .Params.imageWidth | default 0 -}}
+{{- $imageHeight := .Params.imageHeight | default 0 -}}
+{{- if eq $imagePath .Site.Params.seo.social_image -}}
+  {{- $imageWidth = $imageWidth | default .Site.Params.seo.social_image_width | default 0 -}}
+  {{- $imageHeight = $imageHeight | default .Site.Params.seo.social_image_height | default 0 -}}
+{{- end -}}
+{{- if $imagePath -}}
+  {{- $imageResource := .Resources.GetMatch $imagePath -}}
+  {{- if not $imageResource -}}
+    {{- $imageResource = resources.Get $imagePath -}}
+  {{- end -}}
+  {{- with $imageResource -}}
+    {{- $image = .Permalink -}}
+    {{- $imageWidth = .Width -}}
+    {{- $imageHeight = .Height -}}
+  {{- else -}}
+    {{- $image = $imagePath | absURL -}}
+  {{- end -}}
+{{- end -}}
+{{- $imageAlt := .Params.imageAlt | default $pageTitle -}}
+
+{{- $locale := .Site.Params.seo.locale | default (replace .Site.Language.LanguageCode "-" "_") -}}
+{{- $schemaType := .Params.schemaType | default "BlogPosting" -}}
+{{- if eq .Section "docs" -}}
+  {{- $schemaType = .Params.schemaType | default "TechArticle" -}}
+{{- else if eq .Section "thought" -}}
+  {{- $schemaType = .Params.schemaType | default "SocialMediaPosting" -}}
+{{- end -}}
+
+{{- return dict
+  "pageTitle" $pageTitle
+  "documentTitle" $documentTitle
+  "description" $description
+  "canonical" $canonical
+  "robots" $robots
+  "keywords" $keywords
+  "publisherName" $publisherName
+  "publisherURL" $publisherURL
+  "publisherType" $publisherType
+  "publisherLogo" $publisherLogo
+  "publisherSameAs" $publisherSameAs
+  "authorName" $authorName
+  "authorURL" $authorURL
+  "authorSameAs" $authorSameAs
+  "image" $image
+  "imageWidth" $imageWidth
+  "imageHeight" $imageHeight
+  "imageAlt" $imageAlt
+  "locale" $locale
+  "schemaType" $schemaType
+  "pager" $pager
+-}}
