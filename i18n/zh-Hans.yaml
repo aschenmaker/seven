@@ -35,6 +35,7 @@ copyright: "版权所有"
 
 thought:
   heatmap_title: "活跃度"
+  year_filter: "活跃度年度"
   less: "较少"
   more: "较多"
   items: "条更新"

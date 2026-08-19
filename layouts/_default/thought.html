@@ -109,6 +109,10 @@
           this.updateUrl();
           this.scrollToTimeline();
         });
+        window.addEventListener('clear-thought-date', () => {
+          this.selectedDate = null;
+          this.currentPage = 1;
+        });
       },
       updateUrl() {
         const url = new URL(window.location);
@@ -276,5 +280,5 @@
   {{ if hugo.IsProduction }}
     {{ $thoughtJS = $thoughtJS | minify | fingerprint }}
   {{ end }}
-  <script src="{{ $thoughtJS.RelPermalink }}" defer></script>
+  <script src="{{ $thoughtJS.RelPermalink }}"></script>
 {{ end }}

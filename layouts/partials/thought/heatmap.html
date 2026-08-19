@@ -1,96 +1,121 @@
 {{- /*
-  说说热力图组件
-  显示近一年的活跃度分布，与GitHub热力图保持一致
-  悬浮显示日期和更新数量，点击后筛选当天说说
+  说说活跃度日历
+  参考 GitHub 贡献日历的卡片、月份/星期标记与图例布局。
 */ -}}
 {{- $heatmapTitle := T "thought.heatmap_title" | default "Activity" -}}
+{{- $yearFilterLabel := T "thought.year_filter" | default "Activity year" -}}
 {{- $itemsText := T "thought.items" | default "updates" -}}
-{{- /* 接收传递的数据，如果没有则自己计算 */ -}}
 {{- $heatmapData := .heatmapData | default dict -}}
-{{- $pagesByDate := .pagesByDate | default dict -}}
 
-{{- $weeksBack := 52 -}}
-{{- $today := now -}}
-{{- /* 计算今天是星期几 (0=周日, 1=周一, ..., 6=周六) */ -}}
-{{- $weekday := $today.Weekday -}}
-{{- /* 构建最近52周每周的起始偏移量（从最近周日开始从今天往前推） */ -}}
-{{- $heatmapContainer := slice -}}
-{{- /* 起始偏移：从今天往前推 (weekday天) 到最近的周日 */ -}}
-{{- $startOffset := sub 0 $weekday -}}
-{{- range $weekIdx := seq (sub $weeksBack 1) -1 0 -}}
-  {{- $daysOffset := add $startOffset (mul $weekIdx -7) -}}
-  {{- $heatmapContainer = append $daysOffset $heatmapContainer -}}
-{{- end -}}
+<section
+  class="mb-8 min-w-0 w-full max-w-prose overflow-hidden rounded-lg border border-gray-200 bg-white/60 lg:max-w-[52rem] dark:border-gray-700 dark:bg-gray-900/40"
+  data-heatmap='{{ $heatmapData | jsonify }}'
+  data-items-text="{{ $itemsText }}"
+  aria-label="{{ $heatmapTitle }}"
+  x-data="thoughtHeatmap(JSON.parse($el.dataset.heatmap), $el.dataset.itemsText)">
+  <div class="flex flex-nowrap items-center justify-between gap-2 border-b border-gray-200 px-4 py-3 dark:border-gray-700">
+    <h3
+      class="min-w-0 truncate whitespace-nowrap text-sm font-semibold text-gray-800 dark:text-gray-200"
+      x-text="summaryText">
+    </h3>
+    <label class="shrink-0 whitespace-nowrap">
+      <span class="sr-only">{{ $yearFilterLabel }}</span>
+      <select
+        x-model.number="selectedYear"
+        @change="changeYear()"
+        aria-label="{{ $yearFilterLabel }}"
+        class="w-auto min-w-20 shrink-0 rounded-md border border-gray-300 bg-gray-50 px-2 py-1 text-sm font-medium text-gray-700 shadow-sm outline-none transition-colors hover:bg-gray-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700">
+        <template x-for="year in availableYears" :key="year">
+          <option :value="year" :selected="year === selectedYear" x-text="year"></option>
+        </template>
+      </select>
+    </label>
+  </div>
 
-{{- /* 计算最大活跃数 */ -}}
-{{- $maxCount := 0 -}}
-{{- range $dateStr, $count := $heatmapData -}}
-  {{- $maxCount = math.Max $maxCount $count -}}
-{{- end -}}
-{{- if eq $maxCount 0 -}}
-  {{- $maxCount = 1 -}}
-{{- end -}}
-
-<div class="mb-8">
-  <h3 class="mb-4 text-lg font-semibold text-gray-800 dark:text-gray-200">{{ $heatmapTitle }}</h3>
-
-  {{- /* 热力图容器 - GitHub风格 */ -}}
-  <div class="overflow-x-auto" x-data="{ tooltipData: null, tooltipX: 0, tooltipY: 0 }">
-    <div class="flex gap-1">
-      {{- /* 按周渲染，每列是一周 */ -}}
-      {{- range $weekStart := $heatmapContainer -}}
-        <div class="flex flex-col gap-1">
-          {{- /* 每天一行 */ -}}
-          {{- range $dayIdx := seq 0 6 -}}
-            {{- $dayOffset := add $weekStart $dayIdx -}}
-            {{- $dayTime := $today.AddDate 0 0 (int $dayOffset) -}}
-            {{- $dateStr := $dayTime.Format "2006-01-02" -}}
-            {{- $dayCount := index $heatmapData $dateStr | default 0 -}}
-            {{- /* 计算颜色等级 0-4 */ -}}
-            {{- $level := 0 -}}
-            {{- if gt $dayCount 0 -}}
-              {{- $level = int (math.Ceil (mul (div $dayCount $maxCount 1.0) 4)) -}}
-              {{- if eq $level 0 }}{{ $level = 1 }}{{ end -}}
-            {{- end -}}
-            {{- $colorClass := index (slice
-              "bg-gray-100 dark:bg-gray-800"
-              "bg-emerald-100 dark:bg-emerald-800"
-              "bg-emerald-200 dark:bg-emerald-600"
-              "bg-emerald-300 dark:bg-emerald-500"
-              "bg-emerald-400 dark:bg-emerald-400"
-            ) $level -}}
-            {{- $hasContent := gt $dayCount 0 -}}
-            <button
-              class="thought-heatmap-cell h-3 w-3 rounded-sm {{ $colorClass }} {{ if $hasContent }}cursor-pointer hover:ring-2 hover:ring-gray-400 dark:hover:ring-gray-500{{ else }}cursor-default{{ end }} transition-all"
-              @mouseenter="if({{ $hasContent }}) { tooltipData = '{{ $dateStr }}: {{ $dayCount }} {{ $itemsText }}'; const rect = $event.target.getBoundingClientRect(); tooltipX = rect.left + rect.width / 2; tooltipY = rect.top - 30; }"
-              @mouseleave="tooltipData = null"
-              {{ if $hasContent }}@click="$dispatch('select-thought-date', { date: '{{ $dateStr }}' })"{{ end }}>
-              <span class="sr-only">{{ $dateStr }}: {{ $dayCount }} {{ $itemsText }}</span>
-            </button>
-          {{- end -}}
+  <div class="px-4 pt-3">
+    {{- /* 月份、星期和日历共享一个局部横向滚动区域 */ -}}
+    <div
+      x-ref="heatmapScroller"
+      class="max-w-full overflow-x-auto overscroll-x-contain pb-2">
+      <div class="w-max min-w-max">
+        <div class="mb-1 flex h-4 items-start">
+          <div class="mr-2 w-7 shrink-0"></div>
+          <div class="flex gap-[3px]">
+            <template x-for="week in weeks" :key="`month-${week[0].date}`">
+              <div class="relative h-4 w-[11px] shrink-0">
+                <span
+                  x-show="monthLabel(week)"
+                  x-text="monthLabel(week)"
+                  class="absolute left-0 top-0 whitespace-nowrap text-[10px] leading-4 text-gray-500 dark:text-gray-400">
+                </span>
+              </div>
+            </template>
+          </div>
         </div>
-      {{- end -}}
+
+        <div class="flex">
+          <div class="mr-2 grid w-7 shrink-0 grid-rows-7 gap-[3px]" aria-hidden="true">
+            <template x-for="(label, index) in weekdayLabels" :key="index">
+              <span
+                class="h-[11px] whitespace-nowrap text-[9px] leading-[11px] text-gray-500 dark:text-gray-400"
+                x-text="label">
+              </span>
+            </template>
+          </div>
+
+          <div class="flex gap-[3px]" role="grid" aria-label="{{ $heatmapTitle }}">
+            <template x-for="week in weeks" :key="week[0].date">
+              <div class="flex shrink-0 flex-col gap-[3px]" role="row">
+                <template x-for="day in week" :key="day.date">
+                  <div class="h-[11px] w-[11px] shrink-0" role="gridcell">
+                    <template x-if="day.inSelectedYear">
+                      <button
+                        type="button"
+                        class="thought-heatmap-cell block h-[11px] w-[11px]"
+                        :data-date="day.date"
+                        :data-level="day.level"
+                        :data-future="day.isFuture"
+                        :disabled="!day.hasContent"
+                        :aria-label="day.tooltip"
+                        @mouseenter="showTooltip(day, $event)"
+                        @focus="showTooltip(day, $event)"
+                        @mouseleave="hideTooltip()"
+                        @blur="hideTooltip()"
+                        @click="selectDate(day)">
+                      </button>
+                    </template>
+                    <template x-if="!day.inSelectedYear">
+                      <span class="block h-[11px] w-[11px]" aria-hidden="true"></span>
+                    </template>
+                  </div>
+                </template>
+              </div>
+            </template>
+          </div>
+        </div>
+      </div>
     </div>
 
-    {{- /* 全局悬浮提示 - 使用 fixed 定位避免被 overflow 容器裁剪 */ -}}
     <template x-if="tooltipData">
-      <div class="fixed z-50 px-2 py-1 text-xs text-white bg-gray-900 dark:bg-gray-700 rounded whitespace-nowrap pointer-events-none"
+      <div
+        class="pointer-events-none fixed z-50 whitespace-nowrap rounded bg-gray-900 px-2 py-1 text-xs text-white shadow-lg dark:bg-gray-700"
         :style="`left: ${tooltipX}px; top: ${tooltipY}px; transform: translateX(-50%)`">
         <span x-text="tooltipData"></span>
       </div>
     </template>
   </div>
 
-  {{/* 图例 */ -}}
-  <div class="mt-3 flex items-center gap-2 text-xs text-gray-500 dark:text-gray-400">
-    <span>{{ T "thought.less" | default "Less" }}</span>
-    <div class="flex gap-1">
-      <div class="h-3 w-3 rounded-sm bg-gray-100 dark:bg-gray-800"></div>
-      <div class="h-3 w-3 rounded-sm bg-emerald-100 dark:bg-emerald-800"></div>
-      <div class="h-3 w-3 rounded-sm bg-emerald-200 dark:bg-emerald-600"></div>
-      <div class="h-3 w-3 rounded-sm bg-emerald-300 dark:bg-emerald-500"></div>
-      <div class="h-3 w-3 rounded-sm bg-emerald-400 dark:bg-emerald-400"></div>
+  <div class="flex min-h-10 items-center justify-end border-t border-gray-200 px-4 py-2 dark:border-gray-700">
+    <div class="flex shrink-0 items-center gap-2 text-[10px] text-gray-500 dark:text-gray-400">
+      <span>{{ T "thought.less" | default "Less" }}</span>
+      <div class="flex gap-[3px]" aria-hidden="true">
+        <span class="thought-heatmap-legend-cell h-[11px] w-[11px] rounded-[2px]" data-level="0"></span>
+        <span class="thought-heatmap-legend-cell h-[11px] w-[11px] rounded-[2px]" data-level="1"></span>
+        <span class="thought-heatmap-legend-cell h-[11px] w-[11px] rounded-[2px]" data-level="2"></span>
+        <span class="thought-heatmap-legend-cell h-[11px] w-[11px] rounded-[2px]" data-level="3"></span>
+        <span class="thought-heatmap-legend-cell h-[11px] w-[11px] rounded-[2px]" data-level="4"></span>
+      </div>
+      <span>{{ T "thought.more" | default "More" }}</span>
     </div>
-    <span>{{ T "thought.more" | default "More" }}</span>
   </div>
-</div>
+</section>

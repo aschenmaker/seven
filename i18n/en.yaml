@@ -35,6 +35,7 @@ copyright: "All Rights Reserved"
 
 thought:
   heatmap_title: "Activity"
+  year_filter: "Activity year"
   less: "Less"
   more: "More"
   items: "updates"
