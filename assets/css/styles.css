@@ -37,6 +37,10 @@ html {
 }
 
 :root {
+  --hs-font-sans: "Source Sans 3", -apple-system, BlinkMacSystemFont, "Segoe UI",
+    sans-serif;
+  --hs-font-serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+
   /* 主题相关变量 */
   --hs-border-color: theme(colors.blue.700);
   --hs-decoration-color: theme(colors.blue.700);
@@ -57,12 +61,143 @@ html {
   overflow-x: hidden;
 }
 
+:root:where([lang^="zh-CN"], [lang^="zh-Hans"], [lang^="zh-SG"]) {
+  --hs-font-sans: "Noto Sans SC", "Source Sans 3", "PingFang SC",
+    "Microsoft YaHei", sans-serif;
+  --hs-font-serif: "Noto Serif SC", "Source Serif 4", "Songti SC", SimSun,
+    serif;
+}
+
+:root:where([lang^="zh-TW"], [lang^="zh-HK"], [lang^="zh-Hant"]) {
+  --hs-font-sans: "Noto Sans TC", "Source Sans 3", "PingFang TC",
+    "Microsoft JhengHei", sans-serif;
+  --hs-font-serif: "Noto Serif TC", "Source Serif 4", "Songti TC",
+    "PMingLiU", serif;
+}
+
+/*
+ * Dark palette
+ * A warm, editorial near-black keeps long-form reading comfortable. The
+ * surface steps are intentionally close together; hierarchy comes from
+ * restrained contrast rather than blue-gray cards and heavy shadows.
+ */
+.dark {
+  color-scheme: dark;
+  --hs-dark-canvas: #191919;
+  --hs-dark-surface: #212121;
+  --hs-dark-surface-raised: #282828;
+  --hs-dark-border: #363636;
+  --hs-dark-text: #e2e0dc;
+  --hs-dark-text-secondary: #aaa7a1;
+  --hs-dark-text-muted: #8b8882;
+  --hs-dark-accent: #69b7d1;
+  --hs-dark-accent-hover: #8ac9df;
+
+  --hs-border-color: var(--hs-dark-accent);
+  --hs-decoration-color: var(--hs-dark-accent);
+  --hs-text-color-hover: var(--hs-dark-accent);
+  --hs-text-color-hover-dark: var(--hs-dark-accent);
+  --hs-link-color: var(--hs-dark-accent);
+  --hs-toc-active-border-color: var(--hs-dark-accent);
+  --hs-toc-active-bg-color-dark: rgb(105 183 209 / 0.09);
+  --hs-toc-active-text-color-dark: var(--hs-dark-accent);
+  --hs-scrollbar-color: rgb(226 224 220 / 0.2);
+  --hs-scrollbar-color-hover: var(--hs-dark-accent);
+}
+
 :root body {
   position: absolute;
 }
 
 body {
   width: 100vw;
+  font-family: var(--hs-font-sans);
+  font-kerning: normal;
+  font-optical-sizing: auto;
+  text-rendering: optimizeLegibility;
+  transition:
+    background-color 300ms ease,
+    color 300ms ease;
+}
+
+.dark body {
+  background-color: var(--hs-dark-canvas) !important;
+  color: var(--hs-dark-text);
+}
+
+.dark ::selection {
+  background: rgb(105 183 209 / 0.3);
+  color: #f7f5f1;
+}
+
+.hs-content-title,
+.hs-instruction-title,
+.hs-summary-title,
+.hs-archive-title,
+.format :where(h1, h2, h3, h4):not(:where([class~="not-format"] *)) {
+  font-family: var(--hs-font-serif);
+  font-optical-sizing: auto;
+}
+
+body .hs-content-title,
+body .hs-instruction-title,
+body .hs-summary-title {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+  line-height: 1.4;
+}
+
+#hs-content-title,
+.post-item .hs-content-title {
+  font-size: 2rem;
+  line-height: 1.4;
+}
+
+#hs-content.format {
+  font-family: var(--hs-font-sans);
+  font-size: 1.0625rem;
+  line-height: 1.9;
+  letter-spacing: 0.025em;
+}
+
+#hs-content.format :where(h2, h3, h4):not(:where([class~="not-format"] *)) {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+#nav {
+  font-family: var(--hs-font-sans);
+}
+
+#nav a,
+#nav button {
+  font-weight: 500;
+  letter-spacing: 0.01em;
+}
+
+#nav .hs-menus,
+#nav .hs-menus a,
+#nav .hs-menus button {
+  font-size: 1rem;
+  line-height: 1.5;
+}
+
+#hs-container .hs-content-meta {
+  font-size: 0.875rem;
+  line-height: 1.5;
+}
+
+@media (min-width: 768px) {
+  #hs-content-title,
+  .post-item .hs-content-title {
+    font-size: 2.5rem;
+    line-height: 1.4;
+  }
+
+  #hs-content.format {
+    font-size: 1.125rem;
+    line-height: 2;
+  }
 }
 
 @layer base {
@@ -357,11 +492,11 @@ pre {
 
 /* 暗色模式下链接样式优化 */
 .dark .hs-content :where(a) {
-  @apply text-blue-400;
+  color: var(--hs-dark-accent);
 }
 
 .dark .hs-content :where(a):hover {
-  @apply text-blue-300;
+  color: var(--hs-dark-accent-hover);
 }
 
 /* Skip link for accessibility */
@@ -371,4 +506,145 @@ pre {
 
 .dark .skip-link:focus {
   @apply bg-gray-800 text-white;
+}
+
+/* Dark-mode compatibility layer for existing Tailwind utility markup. */
+.dark [class~="dark:bg-gray-900"] {
+  background-color: var(--hs-dark-canvas) !important;
+}
+
+.dark [class~="dark:bg-gray-900/85"] {
+  background-color: rgb(25 25 25 / 0.9) !important;
+}
+
+.dark [class~="dark:bg-gray-900/80"] {
+  background-color: rgb(25 25 25 / 0.88) !important;
+}
+
+.dark [class~="dark:bg-gray-900/40"] {
+  background-color: rgb(25 25 25 / 0.62) !important;
+}
+
+.dark [class~="dark:bg-gray-800"],
+.dark [class~="dark:bg-gray-800/95"] {
+  background-color: var(--hs-dark-surface-raised) !important;
+}
+
+.dark [class~="dark:bg-gray-800/85"] {
+  background-color: rgb(40 40 40 / 0.9) !important;
+}
+
+.dark [class~="dark:bg-gray-800/70"] {
+  background-color: rgb(33 33 33 / 0.82) !important;
+}
+
+.dark [class~="dark:bg-gray-700"] {
+  background-color: #303030 !important;
+}
+
+.dark [class~="dark:hover:bg-gray-800"]:hover,
+.dark [class~="dark:hover:bg-gray-700"]:hover,
+.dark [class~="dark:focus:bg-gray-800"]:focus {
+  background-color: var(--hs-dark-surface-raised) !important;
+}
+
+.dark [class~="dark:text-white"],
+.dark [class~="dark:text-gray-100"],
+.dark [class~="dark:text-gray-200"],
+.dark [class~="dark:text-gray-300"],
+.dark [class~="dark:text-neutral-50"] {
+  color: var(--hs-dark-text) !important;
+}
+
+.dark [class~="dark:text-gray-400"],
+.dark [class~="dark:text-neutral-200"] {
+  color: var(--hs-dark-text-secondary) !important;
+}
+
+.dark [class~="dark:text-gray-500"],
+.dark [class~="dark:text-gray-600"],
+.dark [class~="dark:text-gray-700"] {
+  color: var(--hs-dark-text-muted) !important;
+}
+
+.dark [class~="dark:text-blue-400"] {
+  color: var(--hs-dark-accent) !important;
+}
+
+.dark [class~="dark:hover:text-white"]:hover,
+.dark [class~="dark:hover:text-gray-100"]:hover,
+.dark [class~="dark:hover:text-gray-300"]:hover,
+.dark [class~="dark:focus:text-white"]:focus {
+  color: #f4f2ee !important;
+}
+
+.dark [class~="dark:border-gray-600"],
+.dark [class~="dark:border-gray-700"],
+.dark [class~="dark:border-gray-800"],
+.dark [class~="dark:border-gray-900"] {
+  border-color: var(--hs-dark-border) !important;
+}
+
+.dark [class~="dark:border-l-gray-800"] {
+  border-left-color: var(--hs-dark-border) !important;
+}
+
+.dark [class~="dark:hover:border-gray-600"]:hover {
+  border-color: #505050 !important;
+}
+
+.dark .format {
+  --tw-format-body: #c8c5bf;
+  --tw-format-headings: #e8e5df;
+  --tw-format-lead: #b8b4ad;
+  --tw-format-links: var(--hs-dark-accent);
+  --tw-format-bold: #ece9e4;
+  --tw-format-counters: var(--hs-dark-text-muted);
+  --tw-format-bullets: #74716c;
+  --tw-format-hr: var(--hs-dark-border);
+  --tw-format-quotes: #d4d1cb;
+  --tw-format-quote-borders: #505050;
+  --tw-format-captions: var(--hs-dark-text-muted);
+  --tw-format-code: #ddd9d2;
+  --tw-format-code-bg: var(--hs-dark-surface-raised);
+  --tw-format-pre-code: #d4d0ca;
+  --tw-format-pre-bg: #202020;
+  --tw-format-th-borders: #484848;
+  --tw-format-th-bg: #242424;
+  --tw-format-td-borders: var(--hs-dark-border);
+}
+
+.dark .hs-card {
+  border: 1px solid var(--hs-dark-border);
+  box-shadow: 0 12px 32px rgb(0 0 0 / 0.16) !important;
+}
+
+.dark .hs-card:hover {
+  border-color: #454545;
+  box-shadow: 0 16px 40px rgb(0 0 0 / 0.22) !important;
+  transform: translateY(-2px);
+}
+
+.dark .post-item {
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  padding-bottom: 2.5rem;
+}
+
+.dark #nav.shadow-md {
+  border-bottom: 1px solid rgb(255 255 255 / 0.08);
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.16);
+}
+
+.dark .buttom-circle,
+.dark [class~="dark:hover:shadow-[0_5px_15px_rgba(0,0,0,0.35)]"]:hover {
+  box-shadow:
+    inset 0 0 0 1px rgb(255 255 255 / 0.08),
+    0 8px 24px rgb(0 0 0 / 0.16) !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  body,
+  .hs-card {
+    transition-duration: 0.01ms !important;
+  }
 }

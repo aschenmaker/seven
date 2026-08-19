@@ -8,7 +8,12 @@
         document.documentElement.classList.remove("dark");
     }
 
-    let _enableBgImg = "{{ .Site.Params.backgroundImage.enable | default true }}" === "true";
+    let _themeColorMeta = document.getElementById("theme-color-meta");
+    if (_themeColorMeta) {
+        _themeColorMeta.setAttribute("content", _initDarkMode ? _themeColorMeta.dataset.dark : _themeColorMeta.dataset.light);
+    }
+
+    let _enableBgImg = "{{ .Site.Params.backgroundImage.enable | default false }}" === "true";
     let _lightbgImg = '{{ .Site.Params.backgroundImage.light | default "/images/default/bg.svg" }}';
     let _darkbgImg = '{{ .Site.Params.backgroundImage.dark | default "/images/default/bg-dark.svg" }}';
 
@@ -41,6 +46,10 @@
                 } else {
                     document.documentElement.classList.remove("dark");
                     localStorage.setItem("color-theme", "light");
+                }
+
+                if (_themeColorMeta) {
+                    _themeColorMeta.setAttribute("content", this.on ? _themeColorMeta.dataset.dark : _themeColorMeta.dataset.light);
                 }
 
             },

@@ -5,6 +5,10 @@
 # There's a transition animation when you turn on dark mode.
 # disableDarkAnimate = false
 
+[typography]
+  # Load the editorial Noto/Source font families. Set to false to use system fallbacks only.
+  webFonts = true
+
 [app]
   # Optional site title override for the app when added to an iOS home screen or Android launcher
   title = "Seven Theme"
@@ -20,14 +24,15 @@
 
   # Android browser theme color
   themeColor = "#ffffff"
+  # Browser chrome color while the theme is in dark mode
+  darkThemeColor = "#191919"
 
-# Enable background images by default
-# If you don't need a background image, set enable to false
-# If enabled but no background image is configured, use the default
-# [backgroundImage]
-#   enable = true
-#   light = ""
-#   dark = ""
+# Solid backgrounds are the default. Enable this only when a decorative
+# background image is preferred.
+[backgroundImage]
+  enable = false
+  # light = ""
+  # dark = ""
 
 [logo]
   # Image logo or Text logo

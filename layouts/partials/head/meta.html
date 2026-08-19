@@ -23,6 +23,11 @@
 <meta name="robots" content="{{ $seo.robots }}" />
 <meta name="googlebot" content="{{ $seo.robots }}" />
 
-{{- with $page.Site.Params.app.themeColor -}}
-  <meta name="theme-color" content="{{ . }}" />
-{{- end -}}
+{{- $lightThemeColor := $page.Site.Params.app.themeColor | default "#ffffff" -}}
+{{- $darkThemeColor := $page.Site.Params.app.darkThemeColor | default "#191919" -}}
+<meta
+  id="theme-color-meta"
+  name="theme-color"
+  content="{{ $lightThemeColor }}"
+  data-light="{{ $lightThemeColor }}"
+  data-dark="{{ $darkThemeColor }}" />

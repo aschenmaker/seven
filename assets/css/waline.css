@@ -137,17 +137,19 @@
   touch-action: manipulation;
 }
 .dark {
-  --waline-color: #fff !important;
-  --waline-bg-color: #131a25 !important;
-  --waline-bg-color-light: #101218 !important;
-  --waline-border-color: #292c32 !important;
-  --waline-dark-grey: #9ca3af !important;
-  --waline-theme-color: #fff !important;
-  --waline-info-bg-color: #181f2c !important;
-  --waline-info-color: #9ca3af !important;
-  --waline-active-color: #9ca3af !important;
-  --waline-disable-bg-color: #bcbdbf !important;
-  --waline-box-shadow: rgba(0, 0, 0, 0.35) 0px 5px 15px !important;
+  --waline-color: #d4d1cb !important;
+  --waline-bg-color: #191919 !important;
+  --waline-bg-color-light: #212121 !important;
+  --waline-bg-color-hover: #282828 !important;
+  --waline-border-color: #363636 !important;
+  --waline-dark-grey: #8b8882 !important;
+  --waline-theme-color: #69b7d1 !important;
+  --waline-info-bg-color: #242424 !important;
+  --waline-info-color: #8b8882 !important;
+  --waline-active-color: #8ac9df !important;
+  --waline-disable-bg-color: #303030 !important;
+  --waline-disable-color: #77736d !important;
+  --waline-box-shadow: rgba(0, 0, 0, 0.18) 0px 10px 30px !important;
 }
 .wl-btn:hover,
 .wl-btn:active {

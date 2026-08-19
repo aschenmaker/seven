@@ -16,6 +16,7 @@
     {{- partial "head/meta.html" (dict "Page" . "SEO" $seo) -}}
     {{- block "extra_meta" . }}{{- end }}
     {{- partial "head/hook_before_link.html" . -}}
+    {{- partial "head/font_link.html" . -}}
     {{- partial "head/link.html" (dict "Page" . "SEO" $seo) -}}
     {{- partial "head/opengraph.html" (dict "Page" . "SEO" $seo) -}}
     {{- block "extra_link" . }}{{- end }}
@@ -41,9 +42,9 @@
       bgOpen: $store.bgImg.on,
     }"
     @scroll.window="shrink = (window.scrollY > 10 ? true : false)"
-    :style="'background-image: ' + 'url(' + $store.bgImg.bgImg + ')'"
+    :style="bgOpen ? 'background-image: url(' + $store.bgImg.bgImg + ')' : 'background-image: none'"
     :class="{'bg-white': !bgOpen, 'dark:bg-gray-900': !bgOpen, 'bg-cover': bgOpen, 'bg-fixed': bgOpen, 'dark:delay-300': $store.darkMode.animate}"
-    class="-z-10 flex h-screen flex-col scroll-auto">
+    class="hs-body -z-10 flex h-screen flex-col scroll-auto">
     <!-- Skip to main content link for accessibility -->
     <a
       href="#main-content"

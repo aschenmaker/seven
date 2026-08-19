@@ -1,1 +1,16 @@
+{{- if ne .Site.Params.typography.webFonts false -}}
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    rel="preload"
+    as="style"
+    onload="this.onload=null;this.rel='stylesheet'"
+    href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;family=Source+Serif+4:wght@500;600;700&amp;display=swap" />
+  <noscript>
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Sans+SC:wght@400;500;600;700&amp;family=Noto+Sans+TC:wght@400;500;600;700&amp;family=Noto+Serif+SC:wght@500;600;700&amp;family=Noto+Serif+TC:wght@500;600;700&amp;family=Source+Sans+3:wght@400;500;600;700&amp;family=Source+Serif+4:wght@500;600;700&amp;display=swap" />
+  </noscript>
+{{- end -}}
+
 <link href="/font/Oswald-VariableFont_wght/result.css" rel="stylesheet" />
