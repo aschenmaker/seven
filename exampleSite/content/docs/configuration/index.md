@@ -174,8 +174,8 @@ Waline 或者 Kwikoo 的配置如下：
 配置 Alogolia 时，需要用到的参数。
 
 ```toml
-type = []
-vars = []
+type = ["posts", "docs", "thought"]
+vars = ["title", "description", "content", "permalink"]
 params = []
 app_id = ""
 api_key = ""
@@ -194,9 +194,9 @@ highlight_attr = ""
 
 搜索结果中，`snippet_attr` 和 `highlight_attr` 配置的属性，必须与 `vars` 参数配置的属性一致。
 
-而 `vars` 和 `params` 参数配置的值表示文章中哪些数据上传到 Algolia 搜索系统上。
+而 `vars` 和 `params` 参数配置的值表示文章中哪些数据上传到 Algolia 搜索系统上。默认配置包含 `content`，以便搜索正文内容。为了兼容旧配置，模板始终会为 `thought` 类型写入 `content` 字段，避免说说只能按标题搜索。
 
-而 `type` 参数表示上传到 Algolia 搜索系统的内容类型，比如你在 `content` 目录下创建了 `posts` 目录，那么 `type` 参数配置的值就是 `posts`。
+而 `type` 参数表示上传到 Algolia 搜索系统的内容类型，比如你在 `content` 目录下创建了 `posts` 目录，那么 `type` 参数配置的值就是 `posts`。默认配置中的 `thought` 用于将说说加入搜索索引。
 
 而如何将文章上传到 Algolia 搜索系统上，请参考 [上传数据到 Algolia](docs/search) 文章。
 

@@ -1,7 +1,7 @@
 {{/* Generates a valid Algolia search index */}}
 {{- $hits := slice -}}
 {{- $section := $.Site.GetPage "section" .Section }}
-{{- $validVars := $.Param "search.algolia.vars" | default slice -}}
+{{- $validVars := $.Param "search.algolia.vars" | default (slice "title" "description" "content" "permalink") -}}
 {{- $validParams := $.Param "search.algolia.params" | default slice -}}
 {{- $pageType := $.Param "search.algolia.type" | default slice -}}
 
@@ -36,9 +36,10 @@
     {{- .Scratch.SetInMap "temp" "weight" $hit.Weight -}}
     {{- .Scratch.SetInMap "temp" "wordcount" $hit.WordCount -}}
     {{- .Scratch.SetInMap "temp" "section" $hit.Section -}}
-    {{/* Include valid page vars */}}
+    {{/* Include configured page vars. Thought content is always indexed so that
+         existing configurations cannot silently reduce thought search to titles. */}}
     {{- range $key, $param := (.Scratch.Get "temp") -}}
-      {{- if in $validVars $key -}}
+      {{- if or (in $validVars $key) (and (eq $hit.Type "thought") (eq $key "content")) -}}
         {{- $dot.Scratch.SetInMap $hit.File.Path $key $param -}}
       {{- end -}}
     {{- end -}}

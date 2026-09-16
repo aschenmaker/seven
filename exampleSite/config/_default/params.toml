@@ -102,11 +102,11 @@
   [search.algolia]
     # Type of content. 
     # see: https://gohugo.io/content-management/types/
-    type = ["posts", "docs"]
+    type = ["posts", "docs", "thought"]
 
     # Like pages variables. 
     # see: https://gohugo.io/variables/page/
-    vars = ["title", "description", "permalink"]
+    vars = ["title", "description", "content", "permalink"]
 
     # Front matter variables. 
     # see: https://gohugo.io/content-management/front-matter/#front-matter-variables

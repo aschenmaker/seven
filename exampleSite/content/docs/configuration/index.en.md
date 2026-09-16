@@ -175,8 +175,8 @@ This theme only supports using [Algolia](https://www.algolia.com/) as the search
 Here are the parameters required for configuring Algolia.
 
 ```toml
-type = []
-vars = []
+type = ["posts", "docs", "thought"]
+vars = ["title", "description", "content", "permalink"]
 params = []
 
 app_id = ""
@@ -196,9 +196,9 @@ For example, in the given sample, `snippet_attr` is configured as `description`,
 
 In the search results, the attributes configured in `snippet_attr` and `highlight_attr` must match the attributes configured in the `vars` parameter.
 
-The values configured in the `vars` and `params` parameters indicate which data from the articles is uploaded to the Algolia search system.
+The values configured in the `vars` and `params` parameters indicate which data from the articles is uploaded to the Algolia search system. The default configuration includes `content` so that body text is searchable. For compatibility with older configurations, the template always writes the `content` field for `thought` pages, preventing thought search from being limited to titles.
 
-The `type` parameter indicates the content type uploaded to the Algolia search system. For example, if you create a `posts` directory under the `content` directory, the value configured for the `type` parameter would be `posts`.
+The `type` parameter indicates the content type uploaded to the Algolia search system. For example, if you create a `posts` directory under the `content` directory, the value configured for the `type` parameter would be `posts`. The default `thought` entry adds thoughts to the search index.
 
 For instructions on how to upload articles to the Algolia search system, please refer to the article [Uploading Data to Algolia](docs/search).
 
