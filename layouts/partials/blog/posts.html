@@ -1,0 +1,25 @@
+<section class="wrap home-section" id="posts">
+  <div class="feed-heading">
+    <h2>{{ T "blog.posts" }}</h2>
+    {{ partial "blog/categories.html" site.Home }}
+    {{ with or (site.GetPage "/posts") (site.GetPage "/archive") (index . 0).FirstSection }}
+      <a class="more-link" href="{{ .RelPermalink }}">{{ T "blog.allPosts" }} <span aria-hidden="true">→</span></a>
+    {{ end }}
+  </div>
+  {{ range . }}
+    <article class="home-post">
+      <div>
+        <h3><a href="{{ .RelPermalink }}">{{ .Title | default (.Date.Format (T "blog.date")) }}</a></h3>
+        {{ with .Description | default .Summary }}<p>{{ . | plainify | htmlUnescape | strings.TrimSpace | truncate 200 }}</p>{{ end }}
+        <div class="home-post-meta">
+          {{ if not .Date.IsZero }}
+            <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (T "blog.date") }}</time>
+          {{ end }}
+          {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
+          {{ range first 2 (.GetTerms "tags") }}<a class="home-post-tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
+        </div>
+      </div>
+      {{ partial "blog/thumbnail.html" . }}
+    </article>
+  {{ end }}
+</section>

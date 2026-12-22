@@ -1,0 +1,21 @@
+{{/* A small illustration can replace a wide cover just in lists. */}}
+{{ $thumb := "" }}
+{{ with .File }}
+  {{ with resources.Get (printf "images/previews/%s.svg" .ContentBaseName) }}
+    {{ $thumb = .RelPermalink }}
+  {{ end }}
+{{ end }}
+{{ if not $thumb }}
+  {{ with or .Params.image .Params.featuredImage }}
+    {{ with or ($.Resources.GetMatch .) (resources.Get .) }}
+      {{ if in (slice "jpeg" "png" "webp") .MediaType.SubType }}
+        {{ $thumb = (.Fill "288x288 webp q85").RelPermalink }}
+      {{ else }}
+        {{ $thumb = .RelPermalink }}
+      {{ end }}
+    {{ else }}
+      {{ $thumb = . | relURL }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ with $thumb }}<img src="{{ . }}" width="112" height="112" alt="" loading="lazy" decoding="async" />{{ end }}

@@ -60,6 +60,9 @@ theme = "seven"
     source = "assets/watching/hugo_stats\\.json"
     target = "styles\\.css"
   [[build.cachebusters]]
+    source = "assets/css/(blog|reader|landing)\\.css"
+    target = "styles\\.css"
+  [[build.cachebusters]]
     source = "(postcss|tailwind)\\.config\\.js"
     target = "css"
   [[build.cachebusters]]

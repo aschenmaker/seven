@@ -1,0 +1,85 @@
+{{/* The sea doubles as a day/night switch using the same preference as the footer. */}}
+<button class="coast" type="button" @click="$store.darkMode.toggle()"
+        :aria-pressed="$store.darkMode.on.toString()" aria-label="{{ T "blog.coast" }}" title="{{ T "blog.coast" }}">
+  <svg viewBox="0 0 440 190" aria-hidden="true" fill="none" width="440" height="190">
+    <defs>
+      <linearGradient id="haze" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="var(--sky)" stop-opacity=".26"/>
+        <stop offset="1" stop-color="var(--sky)"/>
+      </linearGradient>
+      <linearGradient id="water" x1="0" y1="0" x2="0" y2="1">
+        <stop stop-color="var(--sea)" stop-opacity=".32"/>
+        <stop offset=".62" stop-color="var(--sea)" stop-opacity=".13"/>
+        <stop offset="1" stop-color="var(--sea)" stop-opacity="0"/>
+      </linearGradient>
+      <linearGradient id="shore-fade">
+        <stop stop-color="#fff" stop-opacity="0"/>
+        <stop offset=".14" stop-color="#fff"/>
+        <stop offset=".82" stop-color="#fff"/>
+        <stop offset="1" stop-color="#fff" stop-opacity="0"/>
+      </linearGradient>
+      <mask id="coast-edge">
+        <rect width="440" height="190" fill="url(#shore-fade)"/>
+      </mask>
+      <pattern id="ripples" width="116" height="13" patternUnits="userSpaceOnUse">
+        <path d="M0 1h18m9 0h4m3 0h11m39 0h32M52 5h21m4 0h7M6 8h7m2 0h13m6 0h3m60 1h14M42 11h14m24 1h8"
+              stroke="var(--sea)" stroke-width=".7" stroke-linecap="round" opacity=".75"/>
+      </pattern>
+      <path id="pine" d="M0 0v-2l-3 .2 1.8-3-1.1.2L-.9-8h-.8L0-13 1.4-8H.8l1.6 3.2h-.9L3-2H.7v2z"/>
+    </defs>
+    <g mask="url(#coast-edge)">
+      <g class="daylight">
+        <circle cx="272" cy="57" r="20" fill="#ffaf64"/>
+        <path d="M234 66h31m-7 5h44m-39 5h15" stroke="var(--paper)" stroke-width="1.5" opacity=".74"/>
+      </g>
+      <g class="moonlight" fill="#ffebbc">
+        <path d="M279 34a21 21 0 1 0 15 32 20 20 0 0 1-15-32"/>
+        <circle cx="140" cy="46" r="1.1"/><circle cx="75" cy="76" r="1"/>
+        <circle cx="364" cy="34" r="1.4"/><circle cx="223" cy="24" r="1.2"/>
+        <path d="m328 48 1-4 1 4 4 1-4 1-1 4-1-4-4-1zM193 60l.8-3 .8 3 3 .8-3 .8-.8 3-.8-3-3-.8z"/>
+      </g>
+      <path fill="url(#haze)" d="M0 109q23-8 38-6t33-2l23-3 9-1 24-6 14-1 15-5 10 .4 20-5.4 7 .4 7-2.4 12 1 16-5 14 4 11-.5 32 7 19 1 22 6 27-3 25 5 62-3v29H0Z"/>
+      <path fill="var(--far)" d="M0 116l17-6 42-1 6-2 5 .3 8-3.3 20-1 16-4 15 1 9-1 36 4 15-2 21-1 27-7 15-1 25-6 7 .4 18-5.4 19-3 10-4 15 1 26-9 21 1 29-9 18 1v61H0Z"/>
+      <path fill="var(--mid)" d="M184 119l18-5 15-.5 27-7 10-1 10-4 15-.5 19-6 14 2.5 25-6 8-.2 17-5 21 2 29-8 28-3v44Z"/>
+      <path fill="url(#water)" d="M0 120h440v57H0z"/>
+      <path fill="url(#ripples)" d="M0 121h440v9l-72 6-33-1-98 9-28-4-56 11-50-4L0 150z"/>
+      <path d="M0 120h440" stroke="var(--sea)" stroke-width=".8"/>
+      <g fill="var(--near)">
+        <path d="m262 120 10-3 16-.6 14-3.4 5-2 16-.7 9-3.8 10-1.2 10-4 9-.8 10-4 24-2.5 6-3 25-2 14-4v36Z"/>
+        <use href="#pine" transform="translate(331 108) scale(.67)"/>
+        <use href="#pine" transform="translate(336 107) scale(.87)"/>
+        <use href="#pine" transform="translate(340 106) scale(.54)"/>
+        <use href="#pine" transform="translate(345 105) scale(.7)"/>
+        <use href="#pine" transform="translate(370 98) scale(.85)"/>
+        <use href="#pine" transform="translate(375 98) scale(1.12)"/>
+        <use href="#pine" transform="translate(380 96) scale(.65)"/>
+        <use href="#pine" transform="translate(385 96) scale(.85)"/>
+        <use href="#pine" transform="translate(393 95) scale(1.2)"/>
+        <use href="#pine" transform="translate(400 94) scale(.9)"/>
+      </g>
+      <g transform="translate(358 101)">
+        <path d="M-4 0l2-21h4L4 0z" fill="#f9f9f2"/>
+        <path d="m0 0 1-21h1L4 0Z" fill="#a6c1dd"/>
+        <path d="M-2.4-17h4.8l.5 4h-5.8Z" fill="#e17d51"/>
+        <path d="M-4-21h8m-7 0v-5h6v5M0-31v3" stroke="var(--deep)" stroke-width="1.2"/>
+        <path d="M-4.8-26 0-30l4.8 4Z" fill="var(--deep)"/>
+        <path d="M-2-25h4v3h-4Z" fill="#ffd099"/>
+      </g>
+      <path d="M87 71q5-1 8 3 1-5 7-7m10-9q6 0 9 5 2-6 9-7m16-10q4-1 6 2 1-4 6-4" stroke="var(--deep)" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" class="daylight"/>
+      <g stroke-linecap="round">
+        <path stroke="var(--sea)" stroke-width="1.1" d="M37 126h44m-60 9h29m176-4h24m-2-7h17m34 1h68m-31 4h60m-9-6h19m-49 12h18m-10 7h16M47 141h17m25 0h31m78-3h21m15 6h12m-149 8h44m20 4h25m-33 5h18m46-9h35m51-14h17m-6-4h29"/>
+        <path stroke="#efad79" stroke-width="1.15" d="M266 123h17m-24 4h20m-12 5h19m-24 4h11m-4 5h13"/>
+        <path stroke="var(--sea)" stroke-width="1.5" d="M125 135h73m-64 3h57m-38 4h26m-39 3h22m-9 4h14m31-2h10m-62 13h2"/>
+      </g>
+      <g class="sailboat">
+        <path d="M168 65v64" stroke="var(--deep)" stroke-width="1.3"/>
+        <path d="M163 72Q136 108 133 124q17-4 30-3Z" fill="var(--sail)"/>
+        <path d="M163 72q-11 32-10 49h10Z" fill="var(--fold)"/>
+        <path d="m172 79 23 43-23-2Z" fill="var(--sail)"/>
+        <path d="M169 65v6l13-4Z" fill="#f69754"/>
+        <path d="M130 126q34 3 70-1l-10 8h-52Z" fill="var(--deep)"/>
+        <path d="M154 124h15l6 3h-25Z" fill="var(--deep)"/>
+      </g>
+    </g>
+  </svg>
+</button>

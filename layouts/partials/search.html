@@ -23,14 +23,14 @@
         class="hidden flex-col items-center justify-around space-y-4 px-6 py-10">
         <p
           class="hs-search-no-results text-lg font-bold tracking-wide text-gray-500">
-          {{ T "search.no_result" }}
+          {{ T "search.prompt" }}
         </p>
       </div>
       <div
         id="searchError"
         class="hidden flex-col items-center justify-around space-y-4 px-6 py-10 text-center ">
         <p class="hs-search-error text-lg font-bold text-red-500">
-          {{ T "search.error " }}
+          {{ T "search.error" }}
         </p>
       </div>
       <div
@@ -81,8 +81,8 @@
 {{ $index := .algolia.index }}
 {{ $snippet := .algolia.snippet_attr }}
 {{ $highlight := .algolia.highlight_attr }}
-{{ $algoliaInfo := dict "placeholder" $placeholder "api_id" $app_id "api_key" $api_key "index" $index "snippet" $snippet "highlight" $highlight }}
-{{ $searchJS := resources.Get "/js/search.js" | js.Build (dict "params" $algoliaInfo) }}
+{{ $algoliaInfo := dict "placeholder" $placeholder "noResult" (T "search.no_result") "api_id" $app_id "api_key" $api_key "index" $index "snippet" $snippet "highlight" $highlight }}
+{{ $searchJS := resources.Get "/js/search.js" | js.Build (dict "targetPath" (printf "js/search.%s.js" site.Language.Lang) "params" $algoliaInfo) }}
 {{ if hugo.IsProduction }}
   {{ $searchJS = $searchJS | minify | fingerprint }}
 {{ end }}

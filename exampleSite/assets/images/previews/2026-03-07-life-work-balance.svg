@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="plate">
+      <stop stop-color="#f7dfc4"/>
+      <stop offset=".34" stop-color="#fff7e5"/>
+      <stop offset="1" stop-color="#d6ad85"/>
+    </linearGradient>
+    <linearGradient id="cup">
+      <stop stop-color="#fa964a"/>
+      <stop offset=".24" stop-color="#ffbe70"/>
+      <stop offset=".59" stop-color="#ff943e"/>
+      <stop offset="1" stop-color="#d85929"/>
+    </linearGradient>
+    <linearGradient id="coffee" x2=".2" y2="1">
+      <stop stop-color="#984323"/>
+      <stop offset=".7" stop-color="#c96f36"/>
+      <stop offset="1" stop-color="#e18c49"/>
+    </linearGradient>
+    <filter id="blur" x="-30%" y="-70%" width="160%" height="240%">
+      <feGaussianBlur stdDeviation="3"/>
+    </filter>
+  </defs>
+  <rect width="120" height="120" fill="#fff1de"/>
+  <ellipse cx="61" cy="88" rx="44" ry="14" fill="#b26a35" opacity=".25" filter="url(#blur)"/>
+  <ellipse cx="57" cy="83" rx="46" ry="19" fill="url(#plate)"/>
+  <ellipse cx="57" cy="80" rx="46" ry="18.5" fill="#fffcf8" stroke="#fff" stroke-width="1.5"/>
+  <ellipse cx="57" cy="80" rx="35" ry="12.5" fill="#faebd8" stroke="#f2dac3"/>
+  <ellipse cx="62" cy="81" rx="28" ry="9.5" fill="#c3753d" opacity=".35" filter="url(#blur)"/>
+  <g fill="none" stroke-linecap="round">
+    <path d="M84 48c25-13 25 21-6 23" stroke="#cc5725" stroke-width="9"/>
+    <path d="M84 46c25-13 25 21-6 23" stroke="#ff9e48" stroke-width="8"/>
+    <path d="M89 41q11-3 13 5" stroke="#ffce81" stroke-width="2.4"/>
+  </g>
+  <ellipse cx="55" cy="78" rx="18" ry="7" fill="#d25e27"/>
+  <path d="M24 42c0 23 9 40 31 40s31-17 31-40Z" fill="url(#cup)"/>
+  <path d="M31 54q1 9 6 15" stroke="#ffdf9a" stroke-width="3" fill="none" stroke-linecap="round" opacity=".7"/>
+  <ellipse cx="55" cy="42" rx="31" ry="13.5" fill="#ffddae" stroke="#ffb258"/>
+  <ellipse cx="55" cy="41" rx="29.8" ry="12.7" fill="#c98b59" stroke="#fff8e2" stroke-width="2.5"/>
+  <ellipse cx="55" cy="43" rx="27.8" ry="10.3" fill="url(#coffee)"/>
+  <path d="M31 42c3-6 21-9 34-6m7 12q5-1 6-4" stroke="#ffcc85" stroke-width="1.5" stroke-linecap="round" fill="none"/>
+  <path d="M53 51c-4-5-16-5-16-10 0-4 11-6 18-1 6-5 19-4 18 .5C72 45 60 46 53 51Z" fill="#fff2ca"/>
+  <path d="M42 41c1-2 6-2 10 1s5 1 9-1 8-1 8 0c-7 0-9 5-15 5s-6-6-12-5Z" fill="#e6a361"/>
+  <path d="M47 28C36 20 52 18 46 11m12 14c-7-6 6-10 2-17m8 20c-5-5 6-7 3-12"
+        fill="none" stroke="#e4ae79" stroke-width="2.8" stroke-linecap="round" opacity=".6"/>
+</svg>

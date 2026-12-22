@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="lid" x2=".6" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#fff9ef"/>
+    </linearGradient>
+    <linearGradient id="case">
+      <stop stop-color="#efe6d6"/>
+      <stop offset=".63" stop-color="#fff6e6"/>
+      <stop offset=".69" stop-color="#dfd3c0"/>
+      <stop offset="1" stop-color="#cabeac"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-50%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <g id="port">
+      <rect width="9" height="8" rx="1.4" fill="#475162" stroke="#fff8e9"/>
+      <path d="M1 6V1h7v5H6v1H3V6Z" fill="#293140"/>
+      <path d="M2.3 1v2M3.8 1v2M5.3 1v2M6.8 1v2" stroke="#f1c379" stroke-width=".7"/>
+    </g>
+    <g id="plug">
+      <path d="M-4-4 4-1v5L-2 8l-8-3V0Z" fill="currentColor"/>
+      <path d="M-4-4 4-1-2 3l-8-3Z" fill="#fff" opacity=".4"/>
+      <path d="M4-1v5L-2 8V3Z" fill="#313450" opacity=".2"/>
+    </g>
+  </defs>
+  <rect width="120" height="120" fill="#faf3e5"/>
+  <path d="M14 65 45 46l61 24-31 20Z" fill="#9d6635" opacity=".28" filter="url(#shadow)"/>
+  <path d="M82 44C98 34 94 19 123 17" fill="none" stroke="#a29cef" stroke-width="3"/>
+
+  <path d="M15 42v15q0 3 4 4.6l52 20.8q4 1.6 8-.8l23-13.8q3-1.8 3-4.8V48Z"
+        fill="url(#case)" stroke="#c2ae92" stroke-width=".6"/>
+  <path d="M18 39.6 41 25.8q4-2.4 8-.8l52 20.8q8 3.2 1 7.4L79 67q-4 2.4-8 .8L19 47q-8-3.2-1-7.4Z"
+        transform="translate(0 -1.4)" fill="url(#lid)" stroke="#eee4d3"/>
+  <path d="M34 39l8-5m-4 6.6 8-5m-4 6.6 8-5m-4 6.6 8-5m-4 6.6 8-5m-4 6.6 8-5"
+        stroke="#e4dbc9" stroke-width="1.5" stroke-linecap="round"/>
+  <path d="M84 67v6m3-7.8v6m3-7.8v6m3-7.8v6m3-7.8v6m3-7.8v6"
+        stroke="#9d8f79" stroke-width="1.4" stroke-linecap="round"/>
+  <g transform="matrix(1 .4 0 1 15 42)">
+    <use href="#port" x="4.5" y="6"/>
+    <use href="#port" x="14.5" y="6"/>
+    <use href="#port" x="24.5" y="6"/>
+    <use href="#port" x="34.5" y="6"/>
+    <circle cx="48.5" cy="10" r="1.8" fill="#ff791f"/>
+    <circle cx="54" cy="10" r="1.8" fill="#ffb327"/>
+  </g>
+  <g fill="none" stroke-width="3.2">
+    <path d="M34 59.6 21 67.4C9 74.6 13 86-3 92" stroke="#f69b4b"/>
+    <path d="M54 67.6 42 75C25 86 46 94 61 95S86 106 82 123" stroke="#4ab7b3"/>
+  </g>
+  <use href="#plug" x="34" y="59.6" color="#f69b4b"/>
+  <use href="#plug" x="54" y="67.6" color="#4ab7b3"/>
+</svg>

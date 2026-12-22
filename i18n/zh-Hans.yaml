@@ -11,10 +11,11 @@ weekday:
   sunday: "周日"
 
 article:
-  words: "字数"
+  discuss: 评论
+  words: "字"
   minutes: "分钟"
-  visits: "阅读量"
-  comments: "评论数"
+  visits: "次阅读"
+  comments: "条评论"
   feature_image: "%s 的特色图片"
 
 toc:
@@ -23,7 +24,8 @@ toc:
 
 search:
   placeholder: "请搜索内容"
-  no_result: "找不到搜索内容"
+  prompt: "输入关键词，按回车搜索"
+  no_result: "未找到相关内容"
   error: "噢不！发生了错误 ..."
   cancel: "按 ESC 取消"
   powered_by: "由 &nbsp;{{ .Name }}&nbsp; 提供支持"
@@ -53,3 +55,25 @@ skip_link: "跳到主要内容"
 seo:
   page_label: "第 {{ .Number }} 页"
   pagination: "分页导航"
+
+blog:
+  home: 首页
+  menu: 导航
+  language: 切换语言
+  coast: 切换海景的日夜和页面主题
+  darkMode: 切换深色模式
+  top: 回到顶部
+  posts: 文章
+  archive: 归档
+  allPosts: 全部文章
+  thoughts: 说说
+  allThoughts: 全部说说
+  jump: 我写的文章
+  recentPosts: 最近文章
+  recentThoughts: 最近的说说
+  all: 全部
+  nextPhoto: 切换下一张照片
+  date: 2006 年 1 月 2 日
+  categories: 分类
+  pinned: 置顶
+  openThought: 查看说说

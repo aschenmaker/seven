@@ -5,5 +5,15 @@ weight = 1
 
 [params]
   description = "一款简洁、漂亮的 HUGO 博客主题"
-  omitCategoryOnMenu = false
+  omitCategoryOnMenu = true
   categoryName = "分类"
+
+[params.home]
+  greeting = "Hi, I’m"
+  tagline = "欢迎来到 Seven 的博客。"
+  intro = "我在这里写 Go 和 Hugo，分享搭建家庭服务器的经验，也记录最近读过的书和工作之外的生活。"
+  photos = [
+    { src = "images/docs/quick-start.webp", alt = "蓝天下的棕榈和白色楼房" },
+    { src = "images/docs/installation.webp", alt = "阳光下的仙人掌" },
+    { src = "images/docs/search.webp", alt = "夕阳下山谷里的树" }
+  ]

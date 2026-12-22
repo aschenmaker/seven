@@ -1,19 +1,36 @@
 [[main]]
-  name = "Docs"
-  pageRef = "docs"
+  name = "Home"
+  pageRef = "/"
+  weight = 1
+
+[[main]]
+  name = "Blog"
+  pageRef = "posts"
   weight = 10
 
 [[main]]
-  name = "Posts"
-  pageRef = "posts"
-  weight = 20
-
-[[main]]
-  name = "Thought"
+  name = "Thoughts"
   pageRef = "thought"
-  weight = 25
+  weight = 20
 
 [[main]]
   name = "Archive"
   pageRef = "archive"
   weight = 30
+
+[[main]]
+  name = "More"
+  identifier = "more"
+  weight = 40
+
+[[main]]
+  name = "Docs"
+  pageRef = "docs"
+  parent = "more"
+  weight = 10
+
+[[main]]
+  name = "Twikoo demo"
+  url = "https://seven-demo-with-twikoo.netlify.app/"
+  parent = "more"
+  weight = 20

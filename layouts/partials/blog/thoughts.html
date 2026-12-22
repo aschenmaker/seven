@@ -1,0 +1,12 @@
+<section class="wrap home-section" id="recent-thoughts">
+  <div class="feed-heading">
+    <h2>{{ T "blog.recentThoughts" }}</h2>
+    <a class="more-link" href="{{ .RelPermalink }}">{{ T "blog.allThoughts" }} <span aria-hidden="true">→</span></a>
+  </div>
+  {{ range first 5 .RegularPagesRecursive.ByDate.Reverse }}
+    <a href="{{ .RelPermalink }}" class="thought-row">
+      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      <span>{{ .Description | default (index (split .Plain "\n") 0) | htmlUnescape | strings.TrimSpace | default .LinkTitle | truncate 180 }}</span>
+    </a>
+  {{ end }}
+</section>

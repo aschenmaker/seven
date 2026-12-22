@@ -1,6 +1,7 @@
 {{ range $name, $value :=.Site.Params.follow }}
-  {{ if and (eq $name "email") (eq $value.enable true) }}
+  {{ if and (eq $name "email") $value.enable $value.url }}
     <a
+      data-network="email"
       href="mailto:{{ $value.url }}"
       class="text-gray-600 hover:text-[--hs-text-color-hover] dark:text-gray-400 dark:hover:text-white">
       <svg
@@ -21,8 +22,9 @@
     </a>
   {{ end }}
 
-  {{ if and (eq $name "x") (eq $value.enable true) }}
+  {{ if and (eq $name "x") $value.enable $value.url }}
     <a
+      data-network="{{ $name }}"
       href="{{ $value.url }}"
       class="text-gray-600 hover:text-[--hs-text-color-hover] dark:text-gray-400 dark:hover:text-white">
       <svg
@@ -40,8 +42,9 @@
     </a>
   {{ end }}
 
-  {{ if and (eq $name "github") (eq $value.enable true) }}
+  {{ if and (eq $name "github") $value.enable $value.url }}
     <a
+      data-network="{{ $name }}"
       href="{{ $value.url }}"
       class="text-gray-600 hover:text-[--hs-text-color-hover] dark:text-gray-400 dark:hover:text-white">
       <svg
@@ -59,13 +62,14 @@
     </a>
   {{ end }}
 
-  {{ if and (eq $name "wechat") (eq $value.enable true) }}
+  {{ if and (eq $name "wechat") $value.enable $value.QRCodeUrl }}
     <div x-data="{ openQC: false }">
       <button
+        type="button" data-network="wechat" aria-label="WeChat"
         @click="openQC = !openQC; scrollY = window.scrollY; document.body.style.overflow = 'hidden';"
         class="group relative block text-gray-600 hover:text-[--hs-text-color-hover] dark:text-gray-400 dark:hover:text-white">
         <div
-          class="items-endtransition-transform relative flex h-full transform">
+          class="relative flex items-center">
           <div
             class="transition-opacity group-hover:absolute group-hover:opacity-0">
             <svg
@@ -99,7 +103,7 @@
         x-transition:leave="ease-in duration-500"
         x-transition:leave-start="opacity-100"
         x-transition:leave-end="opacity-0"
-        @keydown.window.escape="openQC = false; document.body.style.overflow = ''; window.scrollTo(0, scrollY);"
+        @keydown.window.escape="if (openQC) { openQC = false; document.body.style.overflow = ''; window.scrollTo(0, scrollY); }"
         x-cloak
         role="dialog"
         aria-modal="true">

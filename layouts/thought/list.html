@@ -21,7 +21,7 @@
     {{- end -}}
   {{- end -}}
 
-  <div class="mx-auto flex w-full max-w-250 grow flex-col p-6 lg:px-8"
+  <div class="wrap feed flex flex-col"
     x-data="{
       selectedDate: null,
       currentPage: 1,
@@ -129,23 +129,8 @@
         }
       }
     }">
-    {{/* 页面标题和描述 */}}
-    {{ if or .Title .Content }}
-      <div class="mb-8 flex max-w-prose flex-col">
-        <div class="flex items-center justify-start space-x-2 text-gray-800 dark:text-gray-400">
-          <svg class="size-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 -960 960 960" fill="currentColor">
-            <path d="M240-500v-220h220v220H240Zm0 260v-220h220v220H240Zm260-260v-220h220v220H500Zm0 260v-220h220v220H500ZM320-580h60v-60h-60v60Zm260 0h60v-60h-60v60ZM320-320h60v-60h-60v60Zm260 0h60v-60h-60v60ZM380-580Zm200 0Zm0 200Zm-200 0ZM200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm0-80h560v-560H200v560Z" />
-          </svg>
-          <h1 class="hs-instruction-title text-2xl font-bold">{{ .Title }}</h1>
-        </div>
-        {{ if .Content }}
-          <div class="hs-instruction format py-5 dark:format-invert format-a:text-[--hs-text-color-hover] dark:text-gray-400">
-            {{ .Content }}
-          </div>
-        {{ end }}
-        <span class="h-px w-full max-w-4xl bg-gray-300 dark:bg-gray-600"></span>
-      </div>
-    {{ end }}
+    {{ with .Title }}<div class="feed-heading"><h1>{{ . }}</h1></div>{{ end }}
+    {{ with .Content }}<div class="format mb-8 dark:format-invert">{{ . }}</div>{{ end }}
 
     {{/* 热力图 */}}
     {{ if .Site.Params.thought.showHeatmap | default true }}

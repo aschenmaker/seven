@@ -117,7 +117,7 @@ search.addWidgets([
         `;
       },
       empty(results, { html }) {
-        return html`No results for <q>${results.query}</q>`;
+        return html`${params.noResult} <q>${results.query}</q>`;
       },
     },
   }),

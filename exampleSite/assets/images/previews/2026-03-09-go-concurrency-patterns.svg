@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="glass" x1="0" y1="0" x2=".8" y2="1">
+      <stop stop-color="#d5f7ff"/>
+      <stop offset=".5" stop-color="#84bcff"/>
+      <stop offset="1" stop-color="#a49bff"/>
+    </linearGradient>
+    <linearGradient id="edge">
+      <stop stop-color="#85caff"/>
+      <stop offset=".46" stop-color="#759dfc"/>
+      <stop offset=".5" stop-color="#98b3ff"/>
+      <stop offset=".54" stop-color="#6c78ed"/>
+      <stop offset="1" stop-color="#7e64e5"/>
+    </linearGradient>
+    <filter id="shadow" x="-30%" y="-50%" width="160%" height="200%">
+      <feGaussianBlur stdDeviation="4"/>
+    </filter>
+    <path id="tile" d="M20 33.5 55.5 17Q60 15 64.5 17L100 33.5Q105 36 100 38.5L64.5 55Q60 57 55.5 55L20 38.5Q15 36 20 33.5Z"/>
+    <g id="layer" stroke="#fff" stroke-width=".8" stroke-opacity=".8">
+      <path d="M17.5 36v9q0 1.25 2.5 2.5L55.5 64q4.5 2 9 0L100 47.5q2.5-1.25 2.5-2.5v-9L60 53Z" fill="url(#edge)"/>
+      <use href="#tile"/>
+    </g>
+    <rect id="block" width="9" height="9" rx="1.6"/>
+  </defs>
+  <rect width="120" height="120" fill="#edf3fb"/>
+  <use href="#tile" y="52" fill="#5864bb" opacity=".28" filter="url(#shadow)"/>
+  <use href="#layer" y="38" fill="#9489fa" opacity=".88"/>
+  <use href="#layer" y="19" fill="#78abff" opacity=".82"/>
+  <use href="#layer" fill="url(#glass)" opacity=".94"/>
+
+  <g transform="matrix(1 .465 -1 .465 60 21.585)" fill="#f1fbff" fill-opacity=".76" stroke="#fff" stroke-width=".6">
+    <use href="#block"/>
+    <use href="#block" x="11" fill="#5898ee"/>
+    <use href="#block" x="22"/>
+    <use href="#block" y="11" fill="#5898ee"/>
+    <use href="#block" x="11" y="11"/>
+    <use href="#block" x="22" y="11" fill="#7569e9"/>
+    <use href="#block" y="22"/>
+    <use href="#block" x="11" y="22" fill="#7569e9"/>
+    <use href="#block" x="22" y="22"/>
+  </g>
+</svg>

@@ -1,0 +1,11 @@
+{{ $types := site.Params.home.showContentTypes }}
+{{ if .IsHome }}{{ $types = $types | default (slice "posts") }}{{ end }}
+<div class="feed-categories">
+  {{ range site.Taxonomies.categories.ByCount }}
+    {{ $posts := .Pages }}
+    {{ with $types }}{{ $posts = where $posts "Type" "in" . }}{{ end }}
+    {{ if $posts }}
+      <a href="{{ .Page.RelPermalink }}">{{ .Page.LinkTitle }}{{ if $.IsHome }} <span>{{ len $posts }}</span>{{ end }}</a>
+    {{ end }}
+  {{ end }}
+</div>

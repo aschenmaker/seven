@@ -35,7 +35,6 @@
 
   <body
     x-ref="body"
-    x-cloak
     x-data="{
       shrink: window.scrollY > 10 ? true : false,
       scrollY: 0,
@@ -44,7 +43,7 @@
     @scroll.window="shrink = (window.scrollY > 10 ? true : false)"
     :style="bgOpen ? 'background-image: url(' + $store.bgImg.bgImg + ')' : 'background-image: none'"
     :class="{'bg-white': !bgOpen, 'dark:bg-gray-900': !bgOpen, 'bg-cover': bgOpen, 'bg-fixed': bgOpen, 'dark:delay-300': $store.darkMode.animate}"
-    class="hs-body -z-10 flex h-screen flex-col scroll-auto">
+    class="hs-body{{ if eq site.Params.typography.webFonts false }} system-fonts{{ end }} -z-10 flex min-h-screen flex-col scroll-auto">
     <!-- Skip to main content link for accessibility -->
     <a
       href="#main-content"

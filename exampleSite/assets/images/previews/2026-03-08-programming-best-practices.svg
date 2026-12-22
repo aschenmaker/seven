@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="120" height="120" viewBox="0 0 120 120">
+  <defs>
+    <linearGradient id="board" x2=".7" y2="1">
+      <stop stop-color="#a0ead4"/>
+      <stop offset="1" stop-color="#4db8a0"/>
+    </linearGradient>
+    <linearGradient id="paper" x2=".4" y2="1">
+      <stop stop-color="#fff"/>
+      <stop offset="1" stop-color="#fffcf0"/>
+    </linearGradient>
+    <linearGradient id="clip" x2="0" y2="1">
+      <stop stop-color="#c2d6da"/>
+      <stop offset=".58" stop-color="#8da9b1"/>
+      <stop offset=".7" stop-color="#eef7f9"/>
+      <stop offset="1" stop-color="#a8c0c7"/>
+    </linearGradient>
+    <filter id="blur" x="-50%" y="-30%" width="200%" height="160%">
+      <feGaussianBlur stdDeviation="3.2"/>
+    </filter>
+    <g id="task">
+      <rect width="13" height="13" rx="4" fill="#49b798"/>
+      <path d="m3.2 6.5 2.1 2.2 4.6-5" stroke="#fff" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+      <path d="M20 4h20m-20 6h12" stroke="#adc6bf" stroke-width="2.8" stroke-linecap="round"/>
+    </g>
+  </defs>
+  <rect width="120" height="120" fill="#e8f6ef"/>
+  <g transform="matrix(1 -.14 .14 1 18 23)">
+    <rect x="2" y="7" width="67" height="83" rx="8" fill="#2e7561" opacity=".24" filter="url(#blur)"/>
+    <rect y="3.5" width="67" height="83" rx="8" fill="#309680"/>
+    <rect width="67" height="83" rx="8" fill="url(#board)" stroke="#a5e4d3"/>
+    <rect x="6" y="10" width="55" height="68" rx="3" fill="#c4dcd5"/>
+    <rect x="6" y="7" width="55" height="68" rx="3" fill="url(#paper)"/>
+    <use href="#task" x="12" y="20"/>
+    <use href="#task" x="12" y="38"/>
+    <use href="#task" x="12" y="56"/>
+    <rect x="19" y="5" width="29" height="10" rx="3" fill="#9bb2b5" opacity=".55"/>
+    <path d="M22 3h4a7.5 7.5 0 0 1 15 0h4q3 0 3 3v4q0 3-3 3H22q-3 0-3-3V6q0-3 3-3Z"
+          fill="url(#clip)" stroke="#8faab0" stroke-width=".8"/>
+    <circle cx="33.5" cy="2" r="2.8" fill="#5d8588" stroke="#d6e6e6"/>
+  </g>
+  <g transform="translate(101 41) rotate(26)">
+    <path d="M-4 7H7v48l-5.5 12L-4 55Z" opacity=".25" fill="#486c66" filter="url(#blur)"/>
+    <rect x="-5.5" width="11" height="14" rx="3" fill="#f7826c"/>
+    <path d="M-5.5 10h11v40L0 62l-5.5-12Z" fill="#ffda9e"/>
+    <path d="M-5.5 12h11v38l-3-1.8-5 .5-3 1.3Z" fill="#ffb748"/>
+    <path d="M2.5 12h3v38l-3-1.8Z" fill="#e98838"/>
+    <path d="M-5.5 12h3v36.7l-3 1.3Z" fill="#ffdc7d"/>
+    <path d="M-5.5 7h11v6h-11Z" fill="url(#clip)"/>
+    <path d="M-2.3 57h4.6L0 62Z" fill="#445267"/>
+  </g>
+</svg>

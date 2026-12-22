@@ -1,0 +1,7 @@
+{{- $pager := false -}}
+{{- if and .IsSection (eq .Section "posts") -}}
+  {{- $pager = .Paginate .RegularPagesRecursive.ByDate.Reverse -}}
+{{- else -}}
+  {{- $pager = .Paginator -}}
+{{- end -}}
+{{- return $pager -}}

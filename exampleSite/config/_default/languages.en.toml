@@ -5,5 +5,15 @@ weight = 2
 
 [params]
   description = "A Simple And Beautiful Blog Theme For Hugo"
-  omitCategoryOnMenu = false
+  omitCategoryOnMenu = true
   categoryName = "Category"
+
+[params.home]
+  greeting = "Hi, I’m"
+  tagline = "Welcome to Seven’s blog."
+  intro = "I write about Go, Hugo, and running a home server. I also share reading notes and stories from life away from the keyboard."
+  photos = [
+    { src = "images/docs/quick-start.webp", alt = "Palm trees and a white building under blue skies" },
+    { src = "images/docs/installation.webp", alt = "Cacti in the sun" },
+    { src = "images/docs/search.webp", alt = "A lone tree in a valley at sunset" }
+  ]

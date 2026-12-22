@@ -1,0 +1,14 @@
+<article class="post-item entry">
+  <a href="{{ .RelPermalink }}">
+    <div class="entry-header">
+      <h2>{{ .Title | default (.Date.Format (T "blog.date")) }}</h2>
+      {{ if not .Date.IsZero }}
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      {{ end }}
+    </div>
+    {{ with .Description | default .Summary }}<p>{{ . | plainify | htmlUnescape | strings.TrimSpace | truncate 200 }}</p>{{ end }}
+    {{ if site.Params.articleMeta.showThumbnail }}
+      {{ partial "blog/thumbnail.html" . }}
+    {{ end }}
+  </a>
+</article>

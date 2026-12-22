@@ -1,31 +1,13 @@
-<a x-data href="{{ "" | relLangURL }}" class="p-1.5">
-  <span class="sr-only">{{ .Site.Title }}</span>
-  {{ $logoInfo := .Site.Params.logo }}
-  {{ $logoW := $logoInfo.customLogoWidth | default 130 }}
-  {{ $logoH := math.Min ($logoInfo.customLogoHeight | default 56) 56 }}
-
-
-  <div class="w-[{{ $logoW }}px]">
-    {{/* Light logo */}}
-    <img
-      x-cloak
-      x-show="!$store.darkMode.on"
-      src="{{ $logoInfo.img }}"
-      class="h-[{{ $logoH }}px]"
-      alt="Logo" />
-    {{/* Dark logo */}}
-    <img
-      x-cloak
-      x-show="$store.darkMode.on"
-      src="{{ $logoInfo.img_dark }}"
-      class="h-[{{ $logoH }}px]"
-      alt="Logo" />
-  </div>
-
-  {{- with $logoInfo.text -}}
-    <span
-      class="self-center whitespace-nowrap text-2xl font-semibold dark:text-white"
-      >{{ . }}</span
-    >
-  {{- end -}}
+{{ $logo := .Site.Params.logo }}
+<a href="{{ site.Home.RelPermalink }}" title="{{ T "blog.home" }}"{{ if .IsHome }} aria-current="page"{{ end }}>
+  {{ with $logo.img }}
+    {{ $width := $logo.customLogoWidth | default 130 }}
+    {{ $height := math.Min ($logo.customLogoHeight | default 56) 56 }}
+    <img src="{{ . | relURL }}" width="{{ $width }}" height="{{ $height }}" alt="{{ if not $logo.text }}{{ site.Title }}{{ end }}"
+         {{ with $logo.img_dark }}x-show="!$store.darkMode.on"{{ end }} />
+    {{ with $logo.img_dark }}
+      <img x-cloak x-show="$store.darkMode.on" src="{{ . | relURL }}" width="{{ $width }}" height="{{ $height }}" alt="{{ if not $logo.text }}{{ site.Title }}{{ end }}" />
+    {{ end }}
+  {{ end }}
+  {{ if $logo.text }}{{ $logo.text }}{{ else if not $logo.img }}{{ site.Title }}{{ end }}
 </a>

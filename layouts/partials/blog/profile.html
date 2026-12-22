@@ -1,0 +1,28 @@
+{{ $home := site.Params.home }}
+<div class="wrap profile">
+  <div class="profile-copy">
+    {{ with $home.name }}
+      <h2 class="profile-name">{{ with $home.greeting }}{{ . }} {{ end }}<span>{{ . }}<svg viewBox="0 0 172 14" aria-hidden="true">
+        <path fill="currentColor" d="M1 10Q78 -4 170 6L171 8Q92 4 1 14Z"/>
+      </svg></span></h2>
+    {{ end }}
+    {{ with $home.tagline }}<p class="profile-tagline">{{ . }}</p>{{ end }}
+    {{ with $home.intro }}<p class="profile-intro">{{ . }}</p>{{ end }}
+    <div class="profile-links">
+      {{ with site.Home.OutputFormats.Get "rss" }}
+        <a href="{{ .RelPermalink }}" aria-label="RSS" data-network="rss">
+          <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+            <circle cx="5" cy="19" r="2.5"/>
+            <path d="M2.5 10A11.5 11.5 0 0 1 14 21.5h-3.6a8 8 0 0 0-7.9-8ZM2.5 2.5a19 19 0 0 1 19 19h-3.6A15.4 15.4 0 0 0 2.5 6.1Z"/>
+          </svg>
+        </a>
+      {{ end }}
+      {{ partial "footer/follow_me.html" . }}
+    </div>
+  </div>
+  {{ if $home.photos }}
+    {{ partial "blog/photos.html" $home.photos }}
+  {{ else if $home.showSeascape }}
+    {{ partial "blog/coast.html" $ }}
+  {{ end }}
+</div>

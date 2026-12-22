@@ -11,6 +11,7 @@ weekday:
   sunday: "Sun"
 
 article:
+  discuss: Comments
   words: "words"
   minutes: "mins"
   visits: "visits"
@@ -23,7 +24,8 @@ toc:
 
 search:
   placeholder: "Search for content"
-  no_result: "No search content"
+  prompt: "Enter a keyword and press Return"
+  no_result: "No results for"
   error: "Oop ! Error occur ..."
   cancel: "Press ESC to cancel"
   powered_by: "Powered by &nbsp;{{ .Name }}"
@@ -53,3 +55,25 @@ skip_link: "Skip to main content"
 seo:
   page_label: "Page {{ .Number }}"
   pagination: "Pagination"
+
+blog:
+  home: Home
+  menu: Menu
+  language: Switch language
+  coast: Switch between day and night
+  darkMode: Toggle dark mode
+  top: Back to top
+  posts: Posts
+  archive: Archive
+  allPosts: All posts
+  thoughts: Thoughts
+  allThoughts: All thoughts
+  jump: My writing
+  recentPosts: Recent posts
+  recentThoughts: Recent thoughts
+  all: View all
+  nextPhoto: Show next photo
+  date: Jan 2, 2006
+  categories: Categories
+  pinned: Pinned
+  openThought: View thought

@@ -18,14 +18,8 @@ if (params.enableCounts) {
       includeReply: false,
     })
     .then(function (res) {
-      let commentCount = document.getElementById('speed-comment-count-id');
-      res.forEach((element) => {
-        if (commentCount.innerText === 'Comment') {
-          commentCount.innerHTML = `${element.count} Comments`;
-        } else {
-          return;
-        }
-      });
+      const count = document.querySelector('#speed-comment-count-id .waline-comment-count');
+      if (count && res.length) count.textContent = res[0].count;
     })
     .catch(function (err) {
       // 发生错误

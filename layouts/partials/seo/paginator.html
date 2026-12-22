@@ -1,21 +1,13 @@
 {{- $pager := false -}}
 {{- $paginatedKinds := slice "taxonomy" "term" -}}
 {{- $excludedTypes := slice "archive" "goods" "thought" -}}
-{{- $enabled := or .IsHome (in $paginatedKinds .Kind) (and (eq .Kind "section") (not (in $excludedTypes .Type))) -}}
+{{- $enabled := or (in $paginatedKinds .Kind) (and (eq .Kind "section") (not (in $excludedTypes .Type))) -}}
 {{- if isset .Params "seopagination" -}}
   {{- $enabled = .Params.seoPagination -}}
 {{- end -}}
 
-{{- if $enabled -}}
-  {{- if .IsHome -}}
-    {{- $allPages := .Site.Pages -}}
-    {{- with .Site.Params.home.showContentTypes -}}
-      {{- $allPages = where $allPages "Type" "in" . -}}
-    {{- end -}}
-    {{- $pager = .Paginate (where $allPages "IsPage" true) -}}
-  {{- else -}}
-    {{- $pager = .Paginator -}}
-  {{- end -}}
+{{- if and $enabled (not .IsHome) -}}
+  {{- $pager = partial "blog/paginator.html" . -}}
 {{- end -}}
 
 {{- return $pager -}}

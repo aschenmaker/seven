@@ -3,11 +3,11 @@
 # disableHightlight = false
 
 # There's a transition animation when you turn on dark mode.
-# disableDarkAnimate = false
+disableDarkAnimate = true
 
 [typography]
   # Load the editorial Noto/Source font families. Set to false to use system fallbacks only.
-  webFonts = true
+  webFonts = false
 
 [app]
   # Optional site title override for the app when added to an iOS home screen or Android launcher
@@ -17,7 +17,7 @@
   noFavicon = false
 
   # modern SVG favicon to use in place of older style .png and .ico files
-  svgFavicon = "/favicon.svg"
+  svgFavicon = "/images/seven-sail.svg"
 
   # Safari mask icon color
   iconColor = "#ffffff"
@@ -25,7 +25,7 @@
   # Android browser theme color
   themeColor = "#ffffff"
   # Browser chrome color while the theme is in dark mode
-  darkThemeColor = "#191919"
+  darkThemeColor = "#171719"
 
 # Solid backgrounds are the default. Enable this only when a decorative
 # background image is preferred.
@@ -35,21 +35,20 @@
   # dark = ""
 
 [logo]
-  # Image logo or Text logo
-  # Recommended to set image as logo. (prefer)
-  img = "/images/logo.svg"
-  img_dark = "/images/logo-footer.svg"
-
-  # Max height not greater than 56 (px). default: 56 (px)
-  customLogoHeight = "56"
-  customLogoWidth = "120"
-  text = ""
+  img = "/images/seven-sail.svg"
+  text = "Seven"
+  customLogoHeight = "29"
+  customLogoWidth = "29"
 
 [home]
-  # Customize the type of content to display up-to-date, 
-  # and display all content with 'IsPage=true' if not.
-  # eg: showContentTypes = ["posts", "blogs"]
-  showContentTypes = ["docs", "posts"]
+  # Each language sets its greeting and profile photo in languages.*.toml.
+  name = "Seven"
+  showProfile = true
+  # Click the scene to change themes. Profile photos take priority when configured.
+  showSeascape = false
+  showRecentThoughts = true
+  # Show the five newest posts from these content types.
+  showContentTypes = ["posts"]
 
 [thought]
   enable = true
@@ -64,7 +63,7 @@
     enable = true
     url = "https://github.com/mrhelloboy/seven"
   [follow.x]
-    enable = true
+    enable = false
     url = ""
   [follow.wechat]
     enable = true
@@ -75,6 +74,8 @@
   startYear = "2023"
 
 [articleMeta]
+  showThumbnail = false
+  showCover = false
   disableImgGradient = false
 
   # Note: only works if waline or twikoo is enabled.

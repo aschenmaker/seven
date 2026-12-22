@@ -65,28 +65,46 @@ description: "对配置主题的一些重要配置参数进行说明"
 
 ## 网站 Logo
 
-主题是支持使用图片或者文字作为 Logo，但更加推荐使用图片。
-在配置图片 Logo时，支持图片的宽高调整，但高度有限制要求：
-
-> 高度不能大于 56px，一旦大于 56px，会自动调整成 56px
-
-主题支持夜间模式，所以配置图片 Logo时，需要同时配置夜间模式下的 Logo：
-
-示例如下：
+可以用图片、文字，或将两者并排显示。图片放在 `static` 目录，最大显示高度为 56px。深色模式下需要另一张图片时，再设置 `img_dark`。
 
 ```toml
 [logo]
-  img = "/images/logo.svg"
-  img_dark = "/images/logo-footer.svg"
-  customLogoHeight = "56"  # 自定义 Logo 的高度
-  customLogoWidth = "120"  # 自定义 Logo 的宽度
+  img = "/images/seven-sail.svg"
+  text = "Seven"
+  customLogoHeight = "29"
+  customLogoWidth = "29"
 ```
 
-需要存放Logo图片在 `static` 目录
+## 首页布局
+
+导航下方依次显示最近的说说、文章和作者介绍。
+
+在 `[thought]` 中启用说说，并在 `[home]` 中设置 `showRecentThoughts = true`。首页按日期从新到旧列出最近五条说说。点击任意一条可查看详情，点击“全部说说”可浏览更早的内容。
+
+首页从 `showContentTypes` 指定的内容类型中选取最新五篇文章，展示摘要、日期、分类、标签和缩略图。主题优先使用 `assets/images/previews/` 中与文章同名的 SVG，其次使用文章的 `image` 或 `featuredImage`。博客列表页的缩略图由 `[articleMeta]` 下的 `showThumbnail` 单独控制。要在文章详情页显示文首封面，可在 Front Matter 中设置 `showCover: true`。
+
+```toml
+[home]
+  showRecentThoughts = true
+  showContentTypes = ["posts"]
+  showProfile = true
+  greeting = "Hi, I’m"
+  name = "Seven"
+  tagline = "欢迎来到 Seven 的博客。"
+  intro = "我在这里写 Go 和 Hugo，分享搭建家庭服务器的经验，也记录最近读过的书和工作之外的生活。"
+  photos = [
+    { src = "images/docs/quick-start.webp", alt = "蓝天下的棕榈和白色楼房" },
+    { src = "images/docs/installation.webp", alt = "阳光下的仙人掌" }
+  ]
+```
+
+作者区左侧显示问候语、姓名、欢迎语和简介。简介下方是 RSS 图标和在 `[follow]` 中启用的社交图标。右侧展示 `photos` 中的照片。单张照片静态显示，多张照片叠放在一起，每次展示一张，点击即可切换到下一张。
+
+照片可放在 `assets` 或 `static` 目录。未配置照片时，可设置 `showSeascape = true` 显示可切换日夜的海景。多语言站点可在各自的 `languages.*.toml` 文件中通过 `[params.home]` 配置作者介绍和照片。
 
 ## 网站背景
 
-主题支持背景图片，并且默认开启及提供了默认的背景图片。
+示例站使用纯色背景。
 
 如果需要自定义背景图片，可以配置如下参数：
 
@@ -121,7 +139,7 @@ description: "对配置主题的一些重要配置参数进行说明"
     QRCodeUrl = "Your img of wechat qrcode"
 ```
 
-如果想添加其他链接，可以通过重写 `hook_follow_me.html` 模板来实现。详细请阅读[自定义社交链接](docs/social-links)。
+如果想添加其他链接，可以通过重写 `hook_follow_me.html` 模板来实现。详细请阅读[自定义社交链接](docs/society-link)。
 
 ## 评论
 
@@ -244,4 +262,4 @@ url: "docs/quick-start"
 
 如果需要禁用某篇文章的目录，需要在该文章的 Front Matter 中配置 `disableToc` 参数，并设置为 `true`。
 
-默认情况下，如果文章字数不超过300字，则不显示目录。
+文章包含目录范围内的标题时，Seven 会自动显示目录。宽屏上目录位于正文侧边，窄屏上可在标题下展开。

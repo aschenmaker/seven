@@ -1,0 +1,3 @@
+{{- $types := site.Params.home.showContentTypes | default (slice "posts") -}}
+{{- $pages := where site.RegularPages "Type" "in" $types -}}
+{{- return (first 5 $pages.ByDate.Reverse) -}}

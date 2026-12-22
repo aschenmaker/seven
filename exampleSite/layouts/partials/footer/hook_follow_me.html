@@ -1,5 +1,6 @@
+{{ with site.Params.follow.dribbble.url }}
 <a
-  href="#"
+  href="{{ . }}"
   class="text-gray-600 hover:text-[--hs-text-color-hover] dark:text-gray-400 dark:hover:text-white">
   <svg
     class="size-4"
@@ -14,3 +15,4 @@
   </svg>
   <span class="sr-only">Dribbble account</span>
 </a>
+{{ end }}

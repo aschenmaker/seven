@@ -1,0 +1,133 @@
+.reader-progress {
+  position: fixed;
+  inset: var(--nav-height) 0 auto;
+  z-index: 39;
+  height: 1px;
+  background: var(--muted);
+  opacity: .45;
+  transform: scaleX(0);
+  transform-origin: left;
+  pointer-events: none;
+}
+
+:dir(rtl) .reader-progress { transform-origin: right; }
+
+.reader {
+  max-width: 43rem;
+  margin-block: clamp(1.75rem, 4vw, 3rem) 2.5rem;
+  overflow-wrap: anywhere;
+}
+
+.reader #hs-content-title {
+  color: var(--ink);
+  font-size: clamp(1.625rem, 3.2vw, 2.125rem);
+  line-height: 1.4;
+  letter-spacing: -.02em;
+  text-wrap: balance;
+  font-weight: 600;
+}
+
+.reader-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  gap: .4rem 1rem;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+
+.reader > .reader-meta { margin-block: .75rem 2rem; }
+.reader-meta a:hover { color: var(--ink); }
+.reader-meta > :has(> .page-info-pageview-count:empty) { display: none; }
+.reader-top { margin-inline-start: auto; white-space: nowrap; }
+
+.reader-end {
+  display: grid;
+  gap: .5rem;
+  margin-top: 3rem;
+  padding-block-start: 1rem;
+  border-top: 1px solid var(--line);
+}
+
+.reader-cover {
+  width: 100%;
+  max-height: 18rem;
+  margin-block: 2rem;
+  object-fit: cover;
+  border-radius: .375rem;
+}
+
+.reader-outline {
+  color: var(--muted);
+  font-size: .875rem;
+}
+
+.reader-outline summary { cursor: pointer; font-weight: 500; }
+.reader-outline summary:hover { color: var(--ink); }
+.reader-outline summary::marker { font-size: .8em; }
+
+.reader-outline .hs-toc {
+  font-size: .8125rem;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  max-height: 60vh;
+  margin-top: .5rem;
+  padding: .3rem;
+  scrollbar-width: thin;
+}
+
+.reader-outline a {
+  display: block;
+  padding: .4rem .75rem;
+  border-inline-start: 1px solid var(--line);
+}
+
+.reader-outline ul ul a { padding-inline-start: 1.5rem; }
+.reader-outline ul ul ul a { padding-inline-start: 2.25rem; }
+.reader-outline a:hover { color: var(--ink); }
+.reader-outline a[aria-current] {
+  color: var(--ink);
+  font-weight: 500;
+  border-color: var(--ink);
+}
+
+.reader #hs-content {
+  margin-top: 2rem;
+  color: var(--body-text);
+  font-size: 1.125rem;
+  line-height: 1.85;
+  letter-spacing: normal;
+  --tw-format-headings: var(--ink);
+  --tw-format-quote-borders: var(--line);
+}
+
+.reader #hs-content, .head-tag, #hs-comment { scroll-margin-top: 1.5rem; }
+.reader #hs-content > :first-child { margin-top: 0; }
+.reader #hs-content img { border-radius: .375rem; }
+
+/* Let wide Markdown tables scroll without disturbing Chroma's line numbers. */
+.reader #hs-content table:not(.lntable) {
+  display: block;
+  width: 100%;
+  overflow-x: auto;
+  overflow-wrap: normal;
+}
+
+.reader #hs-content th { background-color: var(--soft); color: var(--ink); }
+.reader + #hs-comment { max-width: 43rem; }
+
+/* Keep the article centered and leave a 3rem gutter beside the outline. */
+@media (min-width: 78em) {
+  .reader-outline {
+    position: sticky;
+    top: calc(var(--nav-height) + 1.5rem);
+    float: inline-end;
+    width: 11.5rem;
+    margin-inline-end: -14.5rem;
+    font-size: .8125rem;
+  }
+}
+
+@media (max-width: 720px) {
+  .reader-meta { column-gap: .75rem; }
+}

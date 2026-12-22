@@ -161,6 +161,9 @@
   {{- $graph = $graph | append $article -}}
 {{- else -}}
   {{- $listPages := $page.RegularPages -}}
+  {{- if $page.IsHome -}}
+    {{- $listPages = partial "blog/recent.html" $page -}}
+  {{- end -}}
   {{- with $seo.pager -}}
     {{- $listPages = .Pages -}}
   {{- end -}}

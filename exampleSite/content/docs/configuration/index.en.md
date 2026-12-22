@@ -63,31 +63,48 @@ When storing favicon related resources, it is required to be in the `static` dir
 
 The associated favicon icon can be generated using the Favicon generator. Recommended [RealFaviconGenerator](https://realfavicongenerator.net/)
 
-## Website Logo
+## Website logo
 
-The theme supports using either images or text as a logo, but using an image is highly recommended.
-
-When configuring an image logo, adjustments to the width and height of the image are supported, but there is a limitation on the height:
-
-> The height cannot exceed 56px. If it's greater than 56px, it will automatically adjust to 56px.
-
-Since the theme supports a dark mode, when configuring an image logo, you need to simultaneously configure a logo for dark mode.
-
-Here's an example:
+Use an image, a name, or both. Store the image in `static`. The theme caps the logo height at 56 px. Set `img_dark` if you need a separate image for dark mode.
 
 ```toml
 [logo]
-  img = "/images/logo.svg"
-  img_dark = "/images/logo-footer.svg"
-  customLogoHeight = "56"
-  customLogoWidth = "120"
+  img = "/images/seven-sail.svg"
+  text = "Seven"
+  customLogoHeight = "29"
+  customLogoWidth = "29"
 ```
 
-You need to store the logo images in the `static` directory.
+## Home page
+
+Below the navigation, the home page shows recent thoughts, posts and the author profile, in that order.
+
+Enable Thoughts in `[thought]` and set `showRecentThoughts = true` in `[home]`. The home page lists the five most recent thoughts, newest first. Click a thought to read it in full or select **All thoughts** to browse older entries.
+
+The home page shows the five newest posts of the types listed in `showContentTypes`. Each entry includes a summary, date, categories, tags and a thumbnail when available. The theme looks for a matching SVG in `assets/images/previews/`, then tries the post’s `image` or `featuredImage`. The `showThumbnail` setting in `[articleMeta]` controls thumbnails on the blog page separately. To show a cover above an individual post, set `showCover: true` in its front matter.
+
+```toml
+[home]
+  showRecentThoughts = true
+  showContentTypes = ["posts"]
+  showProfile = true
+  greeting = "Hi, I’m"
+  name = "Seven"
+  tagline = "Welcome to Seven’s blog."
+  intro = "I write about Go, Hugo, and running a home server. I also share reading notes and stories from life away from the keyboard."
+  photos = [
+    { src = "images/docs/quick-start.webp", alt = "Palm trees and a white building under blue skies" },
+    { src = "images/docs/installation.webp", alt = "Cacti in the sun" }
+  ]
+```
+
+The left side of the profile shows a greeting, the author’s name, a tagline and a short introduction. The RSS icon and social icons enabled in `[follow]` appear below the introduction. On the right, a single photo stays still. If you add multiple images to `photos`, they appear in a stack that shows one photo at a time. Click the stack to see the next photo.
+
+Store photos in `assets` or `static`. If you omit `photos`, you can set `showSeascape = true` to display the interactive seascape. To localize the profile and photos, use `[params.home]` in each `languages.*.toml` file.
 
 ## Website Background
 
-The theme supports background images, which are enabled by default, and provides a default background image.
+The example site uses a solid background.
 
 To customize the background image, you can configure the following parameters:
 
@@ -122,7 +139,7 @@ The theme defaultly supports email, Github, WeChat, and X (originally Twitter). 
     QRCodeUrl = "Your img of wechat qrcode"
 ```
 
-If you wish to add other links, you can achieve this by overriding the `hook_follow_me.html` template. For detailed instructions, please refer to [Customizing Social Links](docs/social-links).
+If you wish to add other links, you can achieve this by overriding the `hook_follow_me.html` template. For detailed instructions, please refer to [Customizing Social Links](docs/society-link).
 
 ## Comments
 
@@ -246,4 +263,4 @@ url: "docs/quick-start"
 
 To disable the table of contents for a specific article, you need to configure the `disableToc` parameter in the Front Matter of that article and set it to `true`.
 
-By default, if the article word count is less than 300 words, the table of contents will not be displayed.
+Seven generates a table of contents when a post has headings within the configured levels. It appears alongside the article on wide screens and folds up below the title on smaller screens.

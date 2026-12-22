@@ -3,7 +3,7 @@
   if (!sentinel) return;
 
   const container = document.getElementById('posts-container');
-  const noMore = document.getElementById('no-more-posts');
+  const nextLink = sentinel.querySelector('a[rel="next"]');
   let nextURL = sentinel.dataset.next;
   let loading = false;
   const loadedURLs = new Set();
@@ -14,12 +14,16 @@
     loadedURLs.add(nextURL);
 
     fetch(nextURL)
-      .then(function (res) { return res.text(); })
+      .then(function (res) {
+        if (!res.ok) throw new Error(res.statusText);
+        return res.text();
+      })
       .then(function (html) {
         const parser = new DOMParser();
         const doc = parser.parseFromString(html, 'text/html');
         const newPosts = doc.querySelectorAll('#posts-container .post-item');
 
+        if (!newPosts.length) throw new Error("No posts found");
         newPosts.forEach(function (post) {
           container.appendChild(document.adoptNode(post));
           if (window.Alpine) {
@@ -32,18 +36,19 @@
         if (newSentinel && newSentinel.dataset.next) {
           nextURL = newSentinel.dataset.next;
           sentinel.dataset.next = nextURL;
+          if (nextLink) nextLink.href = nextURL;
         } else {
           // No more pages
           nextURL = null;
           sentinel.style.display = 'none';
-          if (noMore) {
-            noMore.classList.remove('hidden');
-          }
+          observer.disconnect();
         }
 
         loading = false;
       })
       .catch(function () {
+        // Keep the ordinary next-page link available if loading fails.
+        loadedURLs.delete(nextURL);
         loading = false;
       });
   }
