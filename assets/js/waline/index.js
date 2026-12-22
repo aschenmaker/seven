@@ -10,6 +10,7 @@ init({
   serverURL: params.serverURL,
   path: window.location.pathname,
   dark: '.dark',
+  noRss: true,
   meta: [],
   login: 'force',
   locale: { reactionTitle: '' },
