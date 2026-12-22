@@ -79,7 +79,7 @@ description: "对配置主题的一些重要配置参数进行说明"
 
 导航下方依次显示最近的说说、文章和作者介绍。
 
-在 `[thought]` 中启用说说，并在 `[home]` 中设置 `showRecentThoughts = true`。首页按日期从新到旧列出最近五条说说。点击任意一条可查看详情，点击“全部说说”可浏览更早的内容。
+在 `[thought]` 中启用说说，并在 `[home]` 中设置 `showRecentThoughts = true`。首页按时间从新到旧展示最近三条说说的完整正文，不显示图片。点击任意一条可查看详情，点击“全部说说”可浏览更早的内容。
 
 首页从 `showContentTypes` 指定的内容类型中选取最新五篇文章，展示摘要、日期、分类、标签和缩略图。主题优先使用 `assets/images/previews/` 中与文章同名的 SVG，其次使用文章的 `image` 或 `featuredImage`。博客列表页的缩略图由 `[articleMeta]` 下的 `showThumbnail` 单独控制。要在文章详情页显示文首封面，可在 Front Matter 中设置 `showCover: true`。
 

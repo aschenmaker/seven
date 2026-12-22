@@ -25,7 +25,7 @@
 .thought-row {
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  align-items: center;
+  align-items: baseline;
   gap: 2rem;
   padding-block: 1.125rem;
   border-top: 1px dashed var(--line);
@@ -34,14 +34,16 @@
   line-height: 1.7;
 }
 .thought-row time { font-size: .875rem; line-height: 1.5; font-variant-numeric: tabular-nums; color: var(--muted); }
-.thought-row span, .home-post p {
+.thought-row span { white-space: pre-line; overflow-wrap: anywhere; }
+.thought-row:hover, .thought-row:focus-visible { color: var(--accent); }
+
+.home-post p {
   display: -webkit-box;
   -webkit-line-clamp: 2;
   -webkit-box-orient: vertical;
   overflow: hidden;
   overflow-wrap: anywhere;
 }
-.thought-row:hover, .thought-row:focus-visible { color: var(--accent); }
 
 .home-post {
   position: relative;

@@ -3,10 +3,13 @@
     <h2>{{ T "blog.recentThoughts" }}</h2>
     <a class="more-link" href="{{ .RelPermalink }}">{{ T "blog.allThoughts" }} <span aria-hidden="true">→</span></a>
   </div>
-  {{ range first 5 .RegularPagesRecursive.ByDate.Reverse }}
+  {{ range first 3 .RegularPagesRecursive.ByDate.Reverse }}
+    {{- $body := .Content | replaceRE `(?s)<figure\b.*?</figure>` "" -}}
+    {{- /* Preserve line breaks in code and lists when converting to plain text. */ -}}
+    {{- $text := replace $body "\n" "<br>" | plainify | htmlUnescape | strings.TrimSpace -}}
     <a href="{{ .RelPermalink }}" class="thought-row">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
-      <span>{{ .Description | default (index (split .Plain "\n") 0) | htmlUnescape | strings.TrimSpace | default .LinkTitle | truncate 180 }}</span>
+      <span>{{ $text | default .LinkTitle }}</span>
     </a>
   {{ end }}
 </section>
