@@ -1,0 +1,17 @@
+{{- $pv := site.Params.analytics.pageView -}}
+{{- $waline := site.Params.comment.waline -}}
+{{- $enabled := and $pv.enable (eq ($pv.provider | default "waline") "waline") -}}
+{{- $twikoo := false -}}
+{{- if not $pv -}}
+  {{- /* Existing sites opt in via articleMeta and their selected provider. */ -}}
+  {{- $enabled = and site.Params.articleMeta.enablePageView $waline.enable -}}
+  {{- $twikoo = and site.Params.articleMeta.enablePageView site.Params.comment.enable site.Params.comment.twikoo.enable (not $waline.enable) -}}
+{{- end -}}
+{{- $server := and $enabled (or $pv.serverURL $waline.serverURL) -}}
+{{- return (dict
+  "serverURL" $server
+  "twikoo" $twikoo
+  "list" (and $server $pv (ne $pv.showInList false))
+  "article" (and $server (ne $pv.showInArticle false))
+  "thought" (and $server (ne $pv.showInThought false))
+) -}}

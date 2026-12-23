@@ -57,12 +57,7 @@
           <a href="{{ $seo.authorURL }}" rel="author" itemprop="author">{{ . }}</a>
         {{ end }}
         <span>{{ .WordCount }} {{ T "article.words" }}</span>
-        {{ if and $counts site.Params.articleMeta.enablePageView }}
-          <span>
-            <span class="page-info-pageview-count" id="twikoo_visitors" data-path="{{ .RelPermalink }}"></span>
-            {{ T "article.visits" }}
-          </span>
-        {{ end }}
+        {{ partial "analytics/pageview.html" (dict "page" . "placement" "article") }}
         {{ if not site.Params.disableToTop }}
           <a href="#" class="reader-top">{{ T "blog.top" }} <span aria-hidden="true">↑</span></a>
         {{ end }}

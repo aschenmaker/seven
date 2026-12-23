@@ -233,12 +233,32 @@ highlight_attr = ""
 
 ## 文章阅读统计
 
-如果需要启用文章阅读统计功能，需要将 `enablePageView` 设置为 `true`, 并且启用 `Waline` 或者 `Twikoo` 评论系统。因为是通过 `Waline` 或者 `Twikoo` 相关接口来记录文章阅读次数的。
+Waline 可以独立于评论统计文章和说说的阅读量。设置 `analytics.pageView.serverURL` 或复用 `comment.waline.serverURL`。生产环境中，详情页每次打开计数一次。列表和开发预览只查询。未配置 `[analytics.pageView]` 时，旧版 `articleMeta.enablePageView` 继续生效。
 
 ```toml
-[articleMeta]
-  enablePageView = true
+[analytics.pageView]
+  enable = true
+  provider = "waline"
+  showInList = true
+  showInArticle = true
+  showInThought = true
+
+[analytics.click]
+  enable = true
+  trackPost = true
+  trackSearchResult = true
+  trackExternalLink = true
+
+[analytics.reading]
+  enable = true
+  minDuration = 30
+  minProgress = 50
+  finishProgress = 90
 ```
+
+在生产环境启用 GoatCounter 后，`analytics.click` 可区分首页、列表、归档、搜索结果和正文外链点击。上例中的 `analytics.reading` 在页面可见时间累计达到 30 秒且正文进度达到 50% 时记录有效阅读，进度达到 90% 时单独记录完读。每个阈值每次打开只记一次。
+
+在页面的 Front Matter 设置 `disableAnalytics: true` 可关闭该页统计。仅关闭评论请使用 `disableComment: true`。
 
 ## 文章代码块高亮
 

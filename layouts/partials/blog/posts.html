@@ -9,12 +9,13 @@
   {{ range . }}
     <article class="home-post">
       <div>
-        <h3><a href="{{ .RelPermalink }}">{{ .Title | default (.Date.Format (T "blog.date")) }}</a></h3>
+        <h3><a href="{{ .RelPermalink }}"{{ if not .Params.disableAnalytics }} data-post-source="home"{{ end }}>{{ .Title | default (.Date.Format (T "blog.date")) }}</a></h3>
         {{ with .Description | default .Summary }}<p>{{ . | plainify | htmlUnescape | strings.TrimSpace | truncate 200 }}</p>{{ end }}
         <div class="home-post-meta">
           {{ if not .Date.IsZero }}
             <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format (T "blog.date") }}</time>
           {{ end }}
+          {{ partial "analytics/pageview.html" (dict "page" . "placement" "list") }}
           {{ range .GetTerms "categories" }}<a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a>{{ end }}
           {{ range first 2 (.GetTerms "tags") }}<a class="home-post-tag" href="{{ .RelPermalink }}">#{{ .LinkTitle }}</a>{{ end }}
         </div>

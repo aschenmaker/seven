@@ -11,6 +11,9 @@
   {{- if or (and ($hit.IsDescendant $section) (and (not $hit.Draft) (not $hit.Params.private))) $section.IsHome -}}
     {{/* We need objectID as something unique for Algolia */}}
     {{- .Scratch.SetInMap $hit.File.Path "objectID" $hit.File.UniqueID -}}
+    {{- if $hit.Params.disableAnalytics -}}
+      {{- .Scratch.SetInMap $hit.File.Path "disableAnalytics" true -}}
+    {{- end -}}
     {{/* Keep the page attributes you need in an iterable object */}}
     {{- .Scratch.SetInMap "temp" "content" $hit.Plain -}}
     {{- .Scratch.SetInMap "temp" "date" $hit.Date.UTC.Unix -}}

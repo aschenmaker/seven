@@ -125,6 +125,8 @@ Please refer to the [Hugo Deployment Documentation](https://gohugo.io/hosting-an
 
 SEO, structured data, and generative-engine discovery configuration is documented in [docs/seo-geo.md](./docs/seo-geo.md).
 
+See the [analytics guide (Chinese)](./docs/analytics.md) for Waline page views and GoatCounter click and reading events.
+
 ### Example of deploying to `Netlify`:
 
 1. Create a `netlify.toml` file in your site with the following content:

@@ -8,7 +8,10 @@
     {{- /* Preserve line breaks in code and lists when converting to plain text. */ -}}
     {{- $text := replace $body "\n" "<br>" | plainify | htmlUnescape | strings.TrimSpace -}}
     <a href="{{ .RelPermalink }}" class="thought-row">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+      <small class="thought-meta">
+        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        {{ partial "analytics/pageview.html" (dict "page" . "placement" "list") }}
+      </small>
       <span>{{ $text | default .LinkTitle }}</span>
     </a>
   {{ end }}

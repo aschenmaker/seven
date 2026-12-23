@@ -234,12 +234,32 @@ To enable GoatCounter analytics, you only need to set `enable` to `true` and con
 
 ## Article Read Count Statistics
 
-If you want to enable the article read count statistics feature, you need to set `enablePageView` to `true` and also enable either the `Waline` or `Twikoo` comment system. This is because the article read count is recorded through the relevant interfaces of `Waline` or `Twikoo`.
+Waline counts article and thought views independently of comments. Set `analytics.pageView.serverURL` or reuse `comment.waline.serverURL`. Opening a detail page in production adds one view. Lists and development previews only fetch counts. Sites without `[analytics.pageView]` can continue using `articleMeta.enablePageView`.
 
 ```toml
-[articleMeta]
-  enablePageView = true
+[analytics.pageView]
+  enable = true
+  provider = "waline"
+  showInList = true
+  showInArticle = true
+  showInThought = true
+
+[analytics.click]
+  enable = true
+  trackPost = true
+  trackSearchResult = true
+  trackExternalLink = true
+
+[analytics.reading]
+  enable = true
+  minDuration = 30
+  minProgress = 50
+  finishProgress = 90
 ```
+
+With GoatCounter enabled in production, `analytics.click` tracks post clicks from the homepage, lists, archives and search results, plus outbound links in the body. These reading settings count a read after 30 seconds of visible time and 50% progress. Reaching 90% counts as a finish independently of the timer. Each milestone fires once per page load.
+
+Set `disableAnalytics: true` in front matter to opt a page out of analytics. Use `disableComment: true` to turn off comments only.
 
 ## Article Code Block Highlighting
 

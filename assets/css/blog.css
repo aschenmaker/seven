@@ -206,6 +206,22 @@ body.hs-body {
 }
 .entry-header time { font: 400 .82rem/1.6 ui-monospace, Menlo, Consolas, monospace; }
 
+/* Empty counters stay hidden while loading or if Waline is unavailable. */
+.page-view:has(> :empty) { display: none; }
+.page-view { white-space: nowrap; font-variant-numeric: tabular-nums; }
+.entry-meta, .thought-meta, .hs-archive-title + .page-view {
+  flex: none;
+  color: var(--muted);
+  font-size: .8125rem;
+}
+.entry-meta, .thought-meta { display: flex; align-items: baseline; gap: .75rem; }
+.thought-meta { flex-direction: column; gap: .25rem; }
+.hs-archive-title + .page-view { margin-inline-start: auto; }
+.hs-content-meta .page-view::before, .timeline-item .page-view::before { content: "·" / ""; margin-inline: .25rem; }
+@media (max-width: 660px) {
+  .thought-meta { flex-direction: row; gap: .75rem; }
+}
+
 /* Section indexes */
 .feed-categories {
   display: flex;

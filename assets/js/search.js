@@ -110,7 +110,11 @@ search.addWidgets([
     templates: {
       item(hit, { html, components }) {
         return html`
-          <a href="${hit.permalink}" class="flex flex-col justify-around space-y-2 hover:text-white">
+          <a
+            href="${hit.permalink}"
+            data-post-source="${hit.disableAnalytics ? '' : 'search'}"
+            class="flex flex-col justify-around space-y-2 hover:text-white"
+          >
             <p class="text-lg">${components.Snippet({ hit, attribute: params.snippet })}</p>
             <p class="text-sm">${components.Highlight({ hit, attribute: params.highlight })}</p>
           </a>

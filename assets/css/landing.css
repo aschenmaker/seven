@@ -34,7 +34,7 @@
   line-height: 1.7;
 }
 .thought-row time { font-size: .875rem; line-height: 1.5; font-variant-numeric: tabular-nums; color: var(--muted); }
-.thought-row span { white-space: pre-line; overflow-wrap: anywhere; }
+.thought-row > span { white-space: pre-line; overflow-wrap: anywhere; }
 .thought-row:hover, .thought-row:focus-visible { color: var(--accent); }
 
 .home-post p {

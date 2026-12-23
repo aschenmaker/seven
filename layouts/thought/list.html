@@ -1,5 +1,6 @@
 {{- define "main" -}}
   {{- $section := .Section -}}
+  {{- $showViews := and (not .Params.disableAnalytics) (partialCached "analytics/pageview-config.html" .).list -}}
   {{- $allPages := where .Site.RegularPages "Section" $section -}}
   {{- /* 按日期分组 */ -}}
   {{- $groupedPages := $allPages.GroupByDate "2006-01-02" -}}
@@ -33,6 +34,7 @@
           {
             title: {{ $page.Title | jsonify }},
             permalink: {{ $page.Permalink | jsonify }},
+            {{ if $showViews }}viewPath: {{ if $page.Params.disableAnalytics }}null{{ else }}{{ $page.RelPermalink | jsonify }}{{ end }},{{ end }}
             date: {{ $page.Date.Format "2006-01-02" | jsonify }},
             datetime: {{ $page.Date.Format "2006-01-02T15:04:05+08:00" | jsonify }},
             time: {{ $page.Date.Format "15:04" | jsonify }},
@@ -166,6 +168,11 @@
                 <span x-text="page.date"></span>
                 <span x-text="'(' + page.weekday + ')'" class="mx-1 text-gray-400 dark:text-gray-500"></span>
                 <span x-text="page.time"></span>
+                {{ if $showViews }}
+                  <template x-if="page.viewPath">
+                    <span class="page-view"><span class="page-view-count" :data-path="page.viewPath"></span> {{ T "article.visits" }}</span>
+                  </template>
+                {{ end }}
                 <template x-if="page.location">
                   <span><span class="mx-1">·</span><span x-text="page.location" class="text-gray-400 dark:text-gray-500"></span></span>
                 </template>

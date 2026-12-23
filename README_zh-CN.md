@@ -125,6 +125,8 @@ npm install
 
 SEO、结构化数据与生成式引擎内容发现配置参见 [docs/seo-geo.md](./docs/seo-geo.md)。
 
+Waline 阅读量、GoatCounter 点击来源及有效阅读与完读统计见[统计配置指南](./docs/analytics.md)。
+
 ### 部署到 `Netlify` 例子：
 
 1. 在站点上创建 `netlify.toml` 文件，并赋值以下内容：
