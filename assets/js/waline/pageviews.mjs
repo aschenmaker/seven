@@ -34,7 +34,7 @@ function loadCounts() {
   }
 }
 
-if (document.querySelector('#hs-content[itemprop="articleBody"]')) {
+if (document.querySelector('article#hs-container #hs-content')) {
   // Production counts once even with a hidden counter. Previews are read-only.
   const selector = '.page-info-pageview-count';
   const counter = document.querySelector(selector);

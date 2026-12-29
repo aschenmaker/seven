@@ -12,7 +12,7 @@ async function render(t, { detail = false, update = false, counters = [], offlin
       hasAttribute: (name) => update && name === 'data-update',
     },
     querySelector(selector) {
-      if (selector === '#hs-content[itemprop="articleBody"]') return detail;
+      if (selector === 'article#hs-container #hs-content') return detail;
       if (selector === '#posts-container, #timeline-container') return !detail;
       return counters[0];
     },
