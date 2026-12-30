@@ -37,7 +37,7 @@
   }
 
   // Both the thumbnail and preview contain the image without cropping it.
-  // Use the visible image size rather than the surrounding 3:2 box.
+  // A slide can have a different aspect ratio from the first photo.
   function zoom(direction) {
     const image = images[index];
     if (!image.naturalWidth || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
@@ -54,7 +54,7 @@
 
   function open(image) {
     const gallery = image.closest("[data-thought-carousel]");
-    images = gallery ? Array.from(gallery.querySelectorAll(".thought-zoom img")) : [image];
+    images = gallery ? Array.from(gallery.querySelectorAll(".thought-zoom > img")) : [image];
     controls = gallery?.querySelector(".thought-controls")?.cloneNode(true);
     if (controls) {
       controls.hidden = false;
