@@ -1,0 +1,12 @@
+{{- $pv := partialCached "analytics/pageview-config.html" . -}}
+{{- if not (or page.Params.disableAnalytics .page.Params.disableAnalytics) -}}
+  {{- if and (eq .placement "article") $pv.twikoo (not .page.Params.disableComment) -}}
+    <span class="page-view"><span class="page-info-pageview-count" id="twikoo_visitors"></span> {{ T "article.visits" }}</span>
+  {{- else if index $pv .placement -}}
+    {{- if eq .placement "list" -}}
+      <span class="page-view"><span class="page-view-count" data-path="{{ .page.RelPermalink }}"></span> {{ T "article.visits" }}</span>
+    {{- else -}}
+      <span class="page-view"><span class="page-info-pageview-count"></span> {{ T "article.visits" }}</span>
+    {{- end -}}
+  {{- end -}}
+{{- end -}}

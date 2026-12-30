@@ -38,7 +38,6 @@
 
 .reader > .reader-meta { margin-block: .75rem 2rem; }
 .reader-meta a:hover { color: var(--ink); }
-.reader-meta > :has(> .page-info-pageview-count:empty) { display: none; }
 .reader-top { margin-inline-start: auto; white-space: nowrap; }
 
 .reader-end {

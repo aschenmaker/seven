@@ -1,8 +1,31 @@
-{{ if .Site.Params.analytics.goatcounter.enable }}
-  {{ if hugo.IsProduction }}
+{{ if not .Params.disableAnalytics }}
+  {{ partial "analytics/pageviews.html" . }}
+
+  {{ $analytics := site.Params.analytics }}
+  {{ $goat := $analytics.goatcounter }}
+  {{ if and hugo.IsProduction $goat.enable $goat.code }}
     <script
-      data-goatcounter="https://{{ .Site.Params.analytics.goatcounter.code }}.goatcounter.com/count"
+      data-goatcounter="https://{{ $goat.code }}.goatcounter.com/count"
       async
-      src="//gc.zgo.at/count.js"></script>
+      src="https://gc.zgo.at/count.js"></script>
+
+    {{ $click := $analytics.click }}
+    {{ $reading := $analytics.reading }}
+    {{ $trackReading := and .IsPage $reading.enable }}
+    {{ if or $click.enable $trackReading }}
+      {{ $events := resources.Get "js/analytics.js" | minify | fingerprint }}
+      <script src="{{ $events.RelPermalink }}" defer
+        {{ if $click.enable }}
+          {{ if ne $click.trackPost false }}data-track-post{{ end }}
+          {{ if ne $click.trackSearchResult false }}data-track-search{{ end }}
+          {{ if ne $click.trackExternalLink false }}data-track-external{{ end }}
+        {{ end }}
+        {{ if $trackReading }}
+          data-min-duration="{{ if isset $reading "minduration" }}{{ $reading.minDuration }}{{ else }}30{{ end }}"
+          data-min-progress="{{ $reading.minProgress | default 50 }}"
+          data-finish-progress="{{ $reading.finishProgress | default 90 }}"
+        {{ end }}>
+      </script>
+    {{ end }}
   {{ end }}
 {{ end }}

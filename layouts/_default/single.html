@@ -15,12 +15,10 @@
   {{ $showCover := .Params.showCover | default site.Params.articleMeta.showCover | default true }}
 
   <div class="reader-progress" aria-hidden="true"></div>
-  <article class="wrap reader" id="hs-container" itemscope itemtype="https://schema.org/{{ $seo.schemaType }}">
-    <link itemprop="mainEntityOfPage" href="{{ $seo.canonical }}" />
-    <meta itemprop="dateModified" content="{{ .Lastmod.Format "2006-01-02T15:04:05Z07:00" }}" />
-    <h1 id="hs-content-title" itemprop="headline">{{ .Title }}</h1>
+  <article class="wrap reader" id="hs-container">
+    <h1 id="hs-content-title">{{ .Title }}</h1>
     <div class="reader-meta">
-      <time itemprop="datePublished" datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
+      <time datetime="{{ .PublishDate.Format "2006-01-02T15:04:05Z07:00" }}">
         {{ .Date.Format (T "blog.date") }}
       </time>
       <span>{{ .ReadingTime }} {{ T "article.minutes" }}</span>
@@ -47,22 +45,17 @@
       </details>
     {{ end }}
 
-    <div id="hs-content" itemprop="articleBody"
+    <div id="hs-content"
          class="hs-content format max-w-none dark:format-invert format-figure:flex format-figure:flex-col format-figure:items-center format-img:cursor-zoom-in">
       {{ .Content }}
     </div>
     <footer class="reader-end">
       <div class="reader-meta">
         {{ with $seo.authorName }}
-          <a href="{{ $seo.authorURL }}" rel="author" itemprop="author">{{ . }}</a>
+          <a href="{{ $seo.authorURL }}" rel="author">{{ . }}</a>
         {{ end }}
         <span>{{ .WordCount }} {{ T "article.words" }}</span>
-        {{ if and $counts site.Params.articleMeta.enablePageView }}
-          <span>
-            <span class="page-info-pageview-count" id="twikoo_visitors" data-path="{{ .RelPermalink }}"></span>
-            {{ T "article.visits" }}
-          </span>
-        {{ end }}
+        {{ partial "analytics/pageview.html" (dict "page" . "placement" "article") }}
         {{ if not site.Params.disableToTop }}
           <a href="#" class="reader-top">{{ T "blog.top" }} <span aria-hidden="true">↑</span></a>
         {{ end }}

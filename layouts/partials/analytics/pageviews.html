@@ -1,0 +1,6 @@
+{{- $pv := partialCached "analytics/pageview-config.html" . -}}
+{{- if and $pv.serverURL (or .IsPage $pv.list) -}}
+  {{- $script := resources.Get "js/waline/pageviews.mjs" | js.Build -}}
+  {{- if hugo.IsProduction }}{{ $script = $script | minify | fingerprint }}{{ end -}}
+  <script defer src="{{ $script.RelPermalink }}" data-waline-server="{{ $pv.serverURL }}"{{ if and .IsPage hugo.IsProduction }} data-update{{ end }}></script>
+{{- end -}}

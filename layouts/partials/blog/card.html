@@ -1,10 +1,13 @@
 <article class="post-item entry">
-  <a href="{{ .RelPermalink }}">
+  <a href="{{ .RelPermalink }}"{{ if not .Params.disableAnalytics }} data-post-source="list"{{ end }}>
     <div class="entry-header">
       <h2>{{ .Title | default (.Date.Format (T "blog.date")) }}</h2>
-      {{ if not .Date.IsZero }}
-        <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
-      {{ end }}
+      <div class="entry-meta">
+        {{ if not .Date.IsZero }}
+          <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
+        {{ end }}
+        {{ partial "analytics/pageview.html" (dict "page" . "placement" "list") }}
+      </div>
     </div>
     {{ with .Description | default .Summary }}<p>{{ . | plainify | htmlUnescape | strings.TrimSpace | truncate 200 }}</p>{{ end }}
     {{ if site.Params.articleMeta.showThumbnail }}

@@ -78,9 +78,6 @@ disableDarkAnimate = true
   showCover = false
   disableImgGradient = false
 
-  # Note: only works if waline or twikoo is enabled.
-  enablePageView = true
-
 [comment]
   enable = true
   enableCounts = true  # Note: only works if waline or twikoo is enabled.
@@ -127,6 +124,27 @@ disableDarkAnimate = true
   [analytics.goatcounter]
     enable = true
     code = "seven-demo"
+
+  # Uses comment.waline.serverURL even when comments are disabled.
+  [analytics.pageView]
+    enable = true
+    provider = "waline"
+    showInList = true
+    showInArticle = true
+    showInThought = true
+
+  # Custom events require GoatCounter and a production build.
+  [analytics.click]
+    enable = true
+    trackPost = true
+    trackExternalLink = true
+    trackSearchResult = true
+
+  [analytics.reading]
+    enable = true
+    minDuration = 30 # seconds with the tab visible
+    minProgress = 50
+    finishProgress = 90
 
 [seo]
   # Default social share image (1200x630 recommended)

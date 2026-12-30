@@ -27,10 +27,11 @@
                     >{{ .Date.Format "01/02" }}</span
                   >
                   <a
-                    href="{{ .RelPermalink }}"
+                    href="{{ .RelPermalink }}"{{ if not .Params.disableAnalytics }} data-post-source="archive"{{ end }}
                     class="hs-content-title hs-archive-title text-gray-800 group-hover:text-[--hs-text-color-hover] dark:text-gray-100 dark:group-hover:text-[--hs-text-color-hover-dark] md:pl-3">
                     {{ .Title }}
                   </a>
+                  {{ partial "analytics/pageview.html" (dict "page" . "placement" "list") }}
                 </li>
               {{ end }}
             </ol>

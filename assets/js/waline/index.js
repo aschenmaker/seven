@@ -1,4 +1,4 @@
-import { init, commentCount, pageviewCount } from '@waline/client';
+import { init, commentCount } from '@waline/client';
 import * as params from '@params';
 
 init({
@@ -22,14 +22,5 @@ if (params.enableCounts) {
     serverURL: params.serverURL,
     path: window.location.pathname,
     lang: params.lang,
-  });
-}
-
-// page view
-if (params.enablePageView) {
-  pageviewCount({
-    serverURL: params.serverURL,
-    selector: '.page-info-pageview-count',
-    path: window.location.pathname,
   });
 }
