@@ -35,6 +35,11 @@ footer:
 
 copyright: "版权所有"
 
+preview:
+  title: 图片预览
+  open: 放大查看
+  close: 关闭预览
+
 thought:
   heatmap_title: "活跃度"
   year_filter: "活跃度年度"
@@ -76,6 +81,7 @@ blog:
   recentPosts: 最近文章
   recentThoughts: 最近的说说
   all: 全部
+  prevPhoto: 切换上一张照片
   nextPhoto: 切换下一张照片
   date: 2006 年 1 月 2 日
   categories: 分类

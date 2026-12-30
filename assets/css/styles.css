@@ -362,13 +362,38 @@ pre {
 }
 
 /* 图片预览 */
-.modal {
-  @apply fixed left-0 top-0 z-[99] h-full w-full cursor-zoom-out touch-none select-none bg-white/75 backdrop-blur-lg dark:bg-black/75;
+dialog.modal {
+  @apply fixed left-0 top-0 z-[99] h-full w-full cursor-zoom-out touch-pinch-zoom select-none bg-white/75 backdrop-blur-lg dark:bg-black/75;
+  max-width: none;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  overflow: hidden;
 }
 
-.modal > img {
-  @apply absolute m-0 p-0;
+dialog.modal::backdrop { background: transparent; }
+dialog.modal > img {
+  position: absolute;
+  inset: 2%;
+  width: 96%;
+  height: 96%;
+  object-fit: contain;
 }
+.preview-close {
+  position: absolute;
+  top: .875rem;
+  right: .875rem;
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: white;
+  background: rgb(0 0 0 / 60%);
+}
+.preview-close:hover { background: rgb(0 0 0 / 80%); }
+.modal .thought-count { right: 50%; transform: translateX(50%); }
 
 /* Thought (说说) styles */
 .thought-heatmap-cell {

@@ -3,13 +3,19 @@
     <h2>{{ T "blog.recentThoughts" }}</h2>
     <a class="more-link" href="{{ .RelPermalink }}">{{ T "blog.allThoughts" }} <span aria-hidden="true">→</span></a>
   </div>
+  {{ $maxImages := 0 }}
   {{ range first 3 .RegularPagesRecursive.ByDate.Reverse }}
-    {{- $body := .Content | replaceRE `(?s)<figure\b.*?</figure>` "" -}}
+    {{- $content := partial "thought/content.html" . -}}
+    {{- $maxImages = math.Max $maxImages $content.count -}}
     {{- /* Preserve line breaks in code and lists when converting to plain text. */ -}}
-    {{- $text := replace $body "\n" "<br>" | plainify | htmlUnescape | strings.TrimSpace -}}
-    <a href="{{ .RelPermalink }}" class="thought-row">
+    {{- $text := replace $content.body "\n" "<br>" | plainify | htmlUnescape | strings.TrimSpace -}}
+    <article class="thought-row">
       <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006.01.02" }}</time>
-      <span>{{ $text | default .LinkTitle }}</span>
-    </a>
+      <div>
+        {{ $content.gallery }}
+        <a class="thought-text" href="{{ .RelPermalink }}">{{ $text | default .LinkTitle }}</a>
+      </div>
+    </article>
   {{ end }}
+  {{ partial "thought/gallery-scripts.html" $maxImages }}
 </section>

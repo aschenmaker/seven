@@ -1,0 +1,7 @@
+{{- /* The largest gallery on the page determines which scripts are needed. */ -}}
+{{ if gt . 0 }}{{ partial "image-preview.html" . }}{{ end }}
+{{ if gt . 1 }}
+  {{ $script := resources.Get "js/thought-gallery.js" }}
+  {{ if hugo.IsProduction }}{{ $script = $script | minify | fingerprint }}{{ end }}
+  <script src="{{ $script.RelPermalink }}" defer></script>
+{{ end }}

@@ -79,7 +79,11 @@ Use an image, a name, or both. Store the image in `static`. The theme caps the l
 
 Below the navigation, the home page shows recent thoughts, posts and the author profile, in that order.
 
-Enable Thoughts in `[thought]` and set `showRecentThoughts = true` in `[home]`. The home page shows the full text of the three most recent thoughts, newest first, without images. Click a thought to open its own page or select **All thoughts** to browse older entries.
+Enable Thoughts in `[thought]` and set `showRecentThoughts = true` in `[home]`. The home page lists the three most recent thoughts in full, newest first. The date appears to the left of each entry on desktop and above it on mobile. Click the text to open the thought or select **All thoughts** to browse older entries.
+
+The home page and the Thoughts timeline display photos above the text. Single photos and galleries use the same frame size. Click a photo to enlarge it. Galleries show arrows, a counter and position dots. You can click the arrows, use the left and right arrow keys, or swipe on a touchscreen, even in the enlarged view. When you close the preview, the gallery stays on the last photo you viewed.
+
+Add Markdown images to the body or set the display order with the `images` list. Both pages show the listed photos first, followed by any additional photos from the body. Without a list, `image` or `featuredImage` can supply the first photo.
 
 The home page shows the five newest posts of the types listed in `showContentTypes`. Each entry includes a summary, date, categories, tags and a thumbnail when available. The theme looks for a matching SVG in `assets/images/previews/`, then tries the post’s `image` or `featuredImage`. The `showThumbnail` setting in `[articleMeta]` controls thumbnails on the blog page separately. To show a cover above an individual post, set `showCover: true` in its front matter.
 

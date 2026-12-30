@@ -35,6 +35,11 @@ footer:
 
 copyright: "All Rights Reserved"
 
+preview:
+  title: Image preview
+  open: Enlarge image
+  close: Close preview
+
 thought:
   heatmap_title: "Activity"
   year_filter: "Activity year"
@@ -76,6 +81,7 @@ blog:
   recentPosts: Recent posts
   recentThoughts: Recent thoughts
   all: View all
+  prevPhoto: Show previous photo
   nextPhoto: Show next photo
   date: Jan 2, 2006
   categories: Categories

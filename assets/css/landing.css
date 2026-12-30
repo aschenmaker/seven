@@ -13,8 +13,9 @@
   mask-image: linear-gradient(#000, transparent);
   opacity: .5;
 }
-.home-section { --accent: #a54924; margin-top: 3.25rem; }
-.dark .home-section { --accent: #ffa477; }
+.home-section { margin-top: 3.25rem; }
+.home-section, .thought-gallery { --accent: #a54924; }
+.dark .home-section, .dark .thought-gallery { --accent: #ffa477; }
 .home-section .feed-heading { align-items: center; gap: 1.5rem; margin-bottom: 1.5rem; }
 .home-section h2 { font-size: 1.625rem; line-height: 1.5; font-weight: 700; letter-spacing: -.025em; flex: none; }
 .home-section .more-link { margin-inline-start: auto; }
@@ -23,9 +24,9 @@
 .home-section .feed-categories span { font-size: .75rem; font-variant-numeric: tabular-nums; }
 
 .thought-row {
+  position: relative;
   display: grid;
   grid-template-columns: max-content minmax(0, 1fr);
-  align-items: baseline;
   gap: 2rem;
   padding-block: 1.125rem;
   border-top: 1px dashed var(--line);
@@ -33,9 +34,82 @@
   font-size: .9375rem;
   line-height: 1.7;
 }
-.thought-row time { font-size: .875rem; line-height: 1.5; font-variant-numeric: tabular-nums; color: var(--muted); }
-.thought-row span { white-space: pre-line; overflow-wrap: anywhere; }
-.thought-row:hover, .thought-row:focus-visible { color: var(--accent); }
+.thought-row time { font-size: .875rem; line-height: 1.8; font-variant-numeric: tabular-nums; color: var(--muted); }
+.thought-text { display: block; white-space: pre-line; overflow-wrap: anywhere; }
+.thought-text::after { content: ""; position: absolute; inset: 0; }
+.thought-text:hover, .thought-text:focus-visible { color: var(--accent); }
+
+/* Keep image links and carousel controls above the row's detail link. */
+.thought-gallery { display: block; position: relative; z-index: 1; width: min(30rem, 88%); margin-bottom: .75rem; }
+.thought-frame { position: relative; }
+.thought-slides {
+  display: flex;
+  aspect-ratio: 3 / 2;
+  border-radius: .875rem;
+  background: var(--soft);
+  overflow: hidden;
+}
+[data-thought-carousel] .thought-slides {
+  overflow-x: auto;
+  scroll-snap-type: x mandatory;
+  overscroll-behavior-x: contain;
+}
+.thought-zoom {
+  flex: 0 0 100%;
+  min-width: 0;
+  cursor: zoom-in;
+  scroll-snap-align: start;
+  scroll-snap-stop: always;
+}
+.thought-slides .thought-zoom:focus-visible { outline-offset: -3px; }
+.thought-slides img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.thought-frame:has(.thought-controls:not([hidden])) .thought-slides { scrollbar-width: none; }
+.thought-count {
+  position: absolute;
+  top: .875rem;
+  right: .875rem;
+  padding: .2rem .625rem;
+  border-radius: 2rem;
+  font-size: .75rem;
+  font-variant-numeric: tabular-nums;
+  color: #fff;
+  background: rgb(0 0 0 / 60%);
+  pointer-events: none;
+}
+.thought-controls button {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  display: grid;
+  place-items: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  color: #222;
+}
+.thought-controls svg {
+  width: 2rem;
+  height: 2rem;
+  padding: .4rem;
+  border-radius: 50%;
+  box-shadow: 0 1px 6px #0003;
+  background: rgb(255 255 255 / 90%);
+}
+.thought-controls button:hover svg { background: #fff; }
+.thought-prev { left: .5rem; }
+.thought-prev svg { transform: rotate(180deg); }
+.thought-next { right: .5rem; }
+.thought-dots { display: none; justify-content: center; gap: .375rem; margin-top: .75rem; }
+.thought-gallery:has(.thought-controls:not([hidden])) .thought-dots { display: flex; }
+.thought-dots span { width: .4rem; height: .4rem; border-radius: 50%; background: var(--line); }
+.thought-dots .active { background: var(--accent); }
+@media (prefers-reduced-motion: no-preference) {
+  .thought-slides { scroll-behavior: smooth; }
+}
 
 .home-post p {
   display: -webkit-box;
@@ -167,7 +241,9 @@
   .profile-photos button svg { width: 1.5rem; height: 1.5rem; padding: .3rem; }
 }
 @media (max-width: 560px) {
-  .thought-row { grid-template-columns: minmax(0, 1fr); align-content: center; gap: .4rem; }
+  .thought-row { grid-template-columns: minmax(0, 1fr); gap: .4rem; }
+  /* The timeline already reserves a gutter for its date markers. */
+  .timeline-item .thought-gallery { width: 100%; }
   .home-post { display: grid; gap: .7rem; }
   .home-post:has(img) { grid-template-columns: minmax(0, 1fr) 4.25rem; }
   .home-post > div { display: contents; }

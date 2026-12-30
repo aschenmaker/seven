@@ -1,130 +1,123 @@
-let isPreview = false; // 是否在预览状态
-let cloneEl = null; // 图片克隆节点
-let originalEl = null; // 原图节点
-let mask = null; // 蒙层
-let currentScrollTop = 0; // 当前滚动条位置
+(() => {
+  const dialog = document.getElementById("image-preview");
+  if (!dialog?.showModal) return;
 
-document.addEventListener('DOMContentLoaded', () => {
-  Array.from(document.getElementsByClassName('data-image')).forEach((element) => {
-    element.addEventListener('click', function (e) {
-      e.preventDefault();
-      originalEl = e.target;
-      cloneEl = originalEl.cloneNode(true);
-      originalEl.style.opacity = 0.3;
-      openPreview();
-    });
-  });
-});
+  const preview = new Image();
+  preview.draggable = false;
+  dialog.prepend(preview);
 
-// 打开预览
-function openPreview() {
-  isPreview = true;
-  const { offsetWidth } = originalEl;
-  const { top, left } = originalEl.getBoundingClientRect();
+  let images = [];
+  let index = 0;
+  let controls;
+  let scrollTop;
+  let closing = false;
+  let touch;
 
-  // 创建蒙层
-  mask = document.createElement('div');
-  mask.classList.add('modal');
-  document.body.appendChild(mask);
+  function showImage(next) {
+    index = (next + images.length) % images.length;
+    const image = images[index];
+    const link = image.closest(".thought-zoom");
+    preview.alt = image.alt;
+    preview.src = image.currentSrc || image.src;
 
-  mask.addEventListener('click', () => {
-    cancelScaleImg();
-  });
-
-  // 添加图片
-  changeStyle(cloneEl, [
-    'transition: transform 0.5s ease;',
-    `left: ${left}px`,
-    `top: ${top}px`,
-    `position: absolute`,
-    `width: ${offsetWidth}px`,
-  ]);
-  mask.appendChild(cloneEl);
-
-  cloneEl.onload = () => {
-    moveAndScaleImg();
-  };
-
-  // 记录滚动条位置
-  currentScrollTop = window.pageYOffset || document.documentElement.scrollTop;
-}
-
-// 移动及缩放图像
-function moveAndScaleImg() {
-  // 获取屏幕尺寸
-  const screenWidth = window.innerWidth;
-  const screenHeight = window.innerHeight;
-
-  // 获取图片尺寸
-  const imageWidth = originalEl.offsetWidth;
-  const imageHeight = originalEl.offsetHeight;
-
-  // 计算缩放比例
-  const scaleX = screenWidth / imageWidth;
-  const scaleY = screenHeight / imageHeight;
-  const scale = Math.min(scaleX, scaleY);
-
-  // 计算平移量
-  const imageRect = originalEl.getBoundingClientRect();
-  const translateX = (screenWidth - imageRect.width) / 2 - imageRect.left;
-  const translateY = (screenHeight - imageRect.height) / 2 - imageRect.top;
-
-  // 移动及缩放
-  changeStyle(cloneEl, [`transform: translate(${translateX}px, ${translateY}px) scale(${scale - 0.1})`]);
-}
-
-// 取消缩放
-function cancelScaleImg() {
-  const { top, left } = originalEl.getBoundingClientRect();
-  changeStyle(cloneEl, [
-    'transition: transform 0.5s ease;',
-    `left: ${left}px`,
-    `top: ${top}px`,
-    `transform: translate(0,0)`,
-  ]);
-
-  setTimeout(() => {
-    if (mask.parentNode) {
-      mask.parentNode.removeChild(mask);
+    // Keep the thumbnail visible until the original is ready.
+    if (link && link.href !== preview.src) {
+      const full = new Image();
+      full.onload = () => {
+        if (images[index] === image) preview.src = full.src;
+      };
+      full.src = link.href;
     }
-    originalEl.style.opacity = 1;
-    mask.removeEventListener('click', cancelScaleImg);
-    isPreview = false;
-  }, 500);
-}
 
-// 跟随屏幕宽度改变图片位置及大小
-window.addEventListener('resize', () => {
-  if (isPreview) {
-    const { offsetWidth } = originalEl;
-    const { top, left } = originalEl.getBoundingClientRect();
-    changeStyle(cloneEl, [`left: ${left}px`, `top: ${top}px`, `position: absolute`, `width: ${offsetWidth}px`]);
-    moveAndScaleImg();
-  }
-});
-
-window.addEventListener('scroll', function () {
-  if (isPreview) {
-    let scrollTop = window.pageYOffset || document.documentElement.scrollTop;
-    let scrollDistance = Math.abs(scrollTop - currentScrollTop);
-
-    if (scrollDistance > 20) {
-      scrollDistance = 0;
-      cancelScaleImg();
-      return;
+    if (controls) {
+      controls.querySelector(".thought-count").textContent = `${index + 1} / ${images.length}`;
+      const track = link.parentElement;
+      track.scrollTo({ left: index * track.clientWidth, behavior: "instant" });
     }
   }
-});
 
-document.addEventListener('keydown', function (event) {
-  if (event.code === 'Escape' && isPreview) {
-    cancelScaleImg();
+  // Both the thumbnail and preview contain the image without cropping it.
+  // Use the visible image size rather than the surrounding 3:2 box.
+  function zoom(direction) {
+    const image = images[index];
+    if (!image.naturalWidth || matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    const box = image.getBoundingClientRect();
+    const fit = (width, height) => Math.min(width / image.naturalWidth, height / image.naturalHeight);
+    const scale = fit(box.width, box.height) / fit(preview.clientWidth, preview.clientHeight);
+    const x = box.left + box.width / 2 - dialog.clientWidth / 2;
+    const y = box.top + box.height / 2 - dialog.clientHeight / 2;
+    return preview.animate(
+      [{ transform: `translate(${x}px, ${y}px) scale(${scale})` }, { transform: "none" }],
+      { duration: 450, easing: "ease", direction },
+    );
   }
-});
 
-// 修改样式，减少回流重绘
-function changeStyle(el, arr) {
-  const original = el.style.cssText.split(';');
-  original.pop();
-  el.style.cssText = original.concat(arr).join(';') + ';';
-}
+  function open(image) {
+    const gallery = image.closest("[data-thought-carousel]");
+    images = gallery ? Array.from(gallery.querySelectorAll(".thought-zoom img")) : [image];
+    controls = gallery?.querySelector(".thought-controls")?.cloneNode(true);
+    if (controls) {
+      controls.hidden = false;
+      dialog.append(controls);
+    }
+    scrollTop = window.scrollY;
+    showImage(images.indexOf(image));
+    dialog.showModal();
+    zoom("normal");
+  }
+
+  async function close() {
+    if (closing || !dialog.open) return;
+    closing = true;
+    const [opening] = preview.getAnimations();
+    if (opening) opening.reverse();
+    await (opening || zoom("reverse"))?.finished;
+    dialog.close();
+    controls?.remove();
+    preview.removeAttribute("src");
+    images[index].closest(".thought-zoom")?.focus({ preventScroll: true });
+    images = [];
+    touch = null;
+    closing = false;
+  }
+
+  // Timeline photos can be replaced without a page load.
+  document.addEventListener("click", (event) => {
+    if (event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    const trigger = event.target.closest("img.data-image, .thought-zoom");
+    if (!trigger) return;
+    event.preventDefault();
+    open(trigger.querySelector("img") || trigger);
+  });
+
+  dialog.addEventListener("click", (event) => {
+    if (closing) return;
+    if (event.target.closest(".thought-prev")) showImage(index - 1);
+    else if (event.target.closest(".thought-next")) showImage(index + 1);
+    else close();
+  });
+  dialog.addEventListener("cancel", (event) => {
+    event.preventDefault();
+    close();
+  });
+  dialog.addEventListener("keydown", (event) => {
+    if (!controls || closing || !["ArrowLeft", "ArrowRight"].includes(event.key)) return;
+    event.preventDefault();
+    showImage(index + (event.key === "ArrowLeft" ? -1 : 1));
+  });
+  dialog.addEventListener("touchstart", (event) => {
+    touch = event.touches.length === 1 ? event.touches[0] : null;
+  });
+  dialog.addEventListener("touchend", (event) => {
+    if (!controls || !touch || closing) return;
+    const dx = event.changedTouches[0].clientX - touch.clientX;
+    const dy = event.changedTouches[0].clientY - touch.clientY;
+    if (Math.abs(dx) > Math.max(40, Math.abs(dy))) {
+      event.preventDefault();
+      showImage(index + (dx < 0 ? 1 : -1));
+    }
+  });
+  window.addEventListener("scroll", () => {
+    if (dialog.open && Math.abs(window.scrollY - scrollTop) > 20) close();
+  });
+})();

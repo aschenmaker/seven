@@ -1,0 +1,31 @@
+{{ $multiple := gt (len .) 1 }}
+<thought-gallery class="thought-gallery" {{ if $multiple }}data-thought-carousel role="group" aria-label="{{ T "thought.title" }}"{{ end }}>
+  <div class="thought-frame">
+    <div class="thought-slides" {{ if $multiple }}dir="ltr"{{ end }}>
+      {{ range . }}
+        <a class="thought-zoom" href="{{ .full }}" aria-haspopup="dialog" draggable="false"
+           aria-label="{{ T "preview.open" }}{{ with .alt }} · {{ . }}{{ end }}">
+          <img src="{{ .src }}" alt="{{ .alt }}" loading="lazy" decoding="async" draggable="false" />
+        </a>
+      {{ end }}
+    </div>
+    {{ if $multiple }}
+      <div class="thought-controls" hidden>
+        <span class="thought-count" aria-live="polite" aria-atomic="true"></span>
+        {{ range slice "prev" "next" }}
+          <button type="button" class="thought-{{ . }}" aria-label="{{ T (printf "blog.%sPhoto" .) }}">
+            <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor"
+                 stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <path d="m9 5 7 7-7 7"/>
+            </svg>
+          </button>
+        {{ end }}
+      </div>
+    {{ end }}
+  </div>
+  {{ if $multiple }}
+    <div class="thought-dots" aria-hidden="true">
+      {{ range . }}<span></span>{{ end }}
+    </div>
+  {{ end }}
+</thought-gallery>

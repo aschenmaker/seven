@@ -1,0 +1,11 @@
+<dialog id="image-preview" class="modal" aria-label="{{ T "preview.title" }}">
+  <button type="button" class="preview-close" aria-label="{{ T "preview.close" }}" autofocus>
+    <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+         stroke-width="2" stroke-linecap="round" aria-hidden="true">
+      <path d="m6 6 12 12M18 6 6 18"/>
+    </svg>
+  </button>
+</dialog>
+{{ $script := resources.Get "js/zoom-img.js" }}
+{{ if hugo.IsProduction }}{{ $script = $script | minify | fingerprint }}{{ end }}
+<script src="{{ $script.RelPermalink }}" defer></script>

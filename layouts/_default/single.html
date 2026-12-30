@@ -85,7 +85,8 @@
 {{ end }}
 
 {{ define "script" }}
-  {{ $scripts := slice "zoom-img" }}
+  {{ partial "image-preview.html" . }}
+  {{ $scripts := slice }}
   {{ if not site.Params.disableCodeCopyButton }}
     {{ $scripts = $scripts | append "code-copy" }}
   {{ end }}

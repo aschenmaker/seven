@@ -1,0 +1,12 @@
+{{- /* Use the same gallery above both the home page text and the formatted timeline body. */ -}}
+{{- $images := partial "thought/images.html" . -}}
+{{- $body := .Content -}}
+{{- $gallery := "" -}}
+{{- with $images -}}
+  {{- $gallery = partial "thought/gallery.html" . -}}
+  {{- /* Remove standalone figures and inline images without losing adjacent text. */ -}}
+  {{- $body = $body | replaceRE `(?s)<figure\b[^>]*>\s*<img\b[^>]*>.*?</figure>` "" -}}
+  {{- $body = $body | replaceRE `<a\b[^>]*>\s*<img\b[^>]*>\s*</a>` "" -}}
+  {{- $body = $body | replaceRE `<img\b[^>]*>` "" | replaceRE `<p>\s*</p>` "" | safeHTML -}}
+{{- end -}}
+{{- return (dict "gallery" $gallery "count" (len $images) "body" $body) -}}

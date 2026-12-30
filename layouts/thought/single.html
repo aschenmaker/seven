@@ -173,11 +173,7 @@
 {{ end }}
 
 {{ define "script" }}
-  {{ $zoomJS := resources.Get "/js/zoom-img.js" }}
-  {{ if hugo.IsProduction }}
-    {{ $zoomJS = $zoomJS| minify | fingerprint }}
-  {{ end }}
-  <script src="{{ $zoomJS.RelPermalink }}" defer></script>
+  {{ partial "image-preview.html" . }}
 
   {{ $linkTopJS := resources.Get "/js/link-to-top.js" }}
   {{ if hugo.IsProduction }}

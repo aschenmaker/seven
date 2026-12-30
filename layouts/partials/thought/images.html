@@ -1,0 +1,41 @@
+{{/* Keep front matter order, then include inline and standalone Markdown images. */}}
+{{ $sources := slice }}
+{{ $alts := dict }}
+{{ with .Params.images }}
+  {{ if reflect.IsSlice . }}{{ $sources = . }}{{ end }}
+{{ end }}
+{{ if not $sources }}
+  {{ with or .Params.image .Params.featuredImage }}{{ $sources = slice . }}{{ end }}
+{{ end }}
+{{ range findRESubmatch `<img\b[^>]*\ssrc="([^"]+)"[^>]*>` .Content }}
+  {{ $src := index . 1 | htmlUnescape }}
+  {{ $sources = $sources | append $src }}
+  {{ with findRESubmatch `\salt="([^"]+)"` (index . 0) 1 }}
+    {{ $alts = merge $alts (dict $src (index . 0 1 | htmlUnescape)) }}
+  {{ end }}
+{{ end }}
+
+{{ $images := slice }}
+{{ $seen := slice }}
+{{ range $i, $source := $sources }}
+  {{ if not $source }}{{ continue }}{{ end }}
+  {{ $path := $source }}
+  {{ if not (hasPrefix $path "//") }}
+    {{ $path = $path | strings.TrimPrefix "./" | strings.TrimPrefix "/" }}
+  {{ end }}
+  {{ $full := $path | relURL }}
+  {{ $src := $full }}
+  {{ with or ($.Resources.Get $path) (resources.Get $path) }}
+    {{ $full = .RelPermalink }}
+    {{ $src = $full }}
+    {{ if and (in (slice "jpeg" "png" "webp") .MediaType.SubType) (gt .Width 960) }}
+      {{ $src = (.Resize "960x webp q86").RelPermalink }}
+    {{ end }}
+  {{ end }}
+  {{ if in $seen $src }}{{ continue }}{{ end }}
+  {{ $seen = $seen | append $src }}
+  {{ $alt := index $alts $source | default "" }}
+  {{ if and (eq $i 0) $.Params.imageAlt }}{{ $alt = $.Params.imageAlt }}{{ end }}
+  {{ $images = $images | append (dict "src" $src "full" $full "alt" $alt) }}
+{{ end }}
+{{ return $images }}
