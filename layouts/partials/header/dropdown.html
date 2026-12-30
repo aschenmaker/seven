@@ -13,7 +13,7 @@
       {{ if $.categories }}
         <a href="{{ .Page.RelPermalink }}" {{ if eq .Page $.current }}aria-current="page"{{ end }}>{{ .Page.LinkTitle }}</a>
       {{ else }}
-        <a href="{{ .URL | relLangURL }}" {{ if $.current.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name | safeHTML }}</a>
+        <a href="{{ with .Page }}{{ .RelPermalink }}{{ else }}{{ .URL | relLangURL }}{{ end }}" {{ if $.current.IsMenuCurrent "main" . }}aria-current="page"{{ end }}>{{ .Name | safeHTML }}</a>
       {{ end }}
     {{ end }}
   </div>

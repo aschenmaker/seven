@@ -1,0 +1,42 @@
+body {
+  display: grid;
+  place-items: center;
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  background: #f5f0e6;
+  color: #242221;
+  font: 15px system-ui, sans-serif;
+}
+main { width: min(88%, 65rem); padding-block: 2rem; }
+header, #shuffle, #swatches { display: flex; align-items: center; }
+header { justify-content: space-between; margin-bottom: 1.4rem; }
+h1 { margin: 0; font: 500 clamp(1.6rem, 6vw, 4.5rem)/1 Georgia, serif; letter-spacing: -.06em; }
+button { cursor: pointer; border: 0; }
+button:focus-visible { outline: 3px solid #242221; outline-offset: 3px; z-index: 1; }
+#shuffle {
+  gap: .55rem;
+  padding: .8rem 1.15rem;
+  border-radius: 2rem;
+  color: white;
+  background: #242221;
+  font-weight: 600;
+}
+#swatches { align-items: stretch; min-height: clamp(14rem, 52vh, 30rem); }
+#swatches button {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-end;
+  gap: .65rem;
+  padding: 1.5rem 0;
+  border-radius: .6rem;
+  font: 600 clamp(.875rem, 1.9vw, 1.2rem) ui-monospace, monospace;
+}
+#swatches button:hover { text-decoration: underline; text-underline-offset: .25em; }
+p { margin: 1.25rem 0 0; color: #655e53; }
+@media (max-width: 550px) {
+  #swatches { flex-direction: column; min-height: 58svh; }
+  #swatches button { align-items: flex-start; padding: 1.25rem; }
+}

@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Palette Press</title>
+  <link rel="stylesheet" href="./palette.css">
+  <script src="./palette.js" defer></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Palette <em>Press</em></h1>
+      <button id="shuffle" type="button">
+        <svg width="18" height="18" viewBox="0 0 20 20" fill="none" stroke="currentColor"
+             stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+          <path d="M2 5h2C10 5 10 15 16 15h2m-3-3 3 3-3 3M2 15h2q2 0 4-2M12 7q2-2 4-2h2m-3-3 3 3-3 3"/>
+        </svg>
+        Shuffle
+      </button>
+    </header>
+    <div id="swatches"></div>
+    <p role="status">Click a swatch to copy its hex code.</p>
+  </main>
+</body>
+</html>

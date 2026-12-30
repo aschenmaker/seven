@@ -52,6 +52,10 @@ pagination:
 
 skip_link: "跳到主要内容"
 
+artifacts:
+  empty: "暂时还没有作品。"
+  open: "在新标签页打开"
+
 seo:
   page_label: "第 {{ .Number }} 页"
   pagination: "分页导航"

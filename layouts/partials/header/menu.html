@@ -2,7 +2,7 @@
   {{ if .HasChildren }}
     {{ partial "header/dropdown.html" (dict "label" .Name "items" .Children "current" $) }}
   {{ else }}
-    <a href="{{ .URL | relLangURL }}"
+    <a href="{{ with .Page }}{{ .RelPermalink }}{{ else }}{{ .URL | relLangURL }}{{ end }}"
        {{ if $.IsMenuCurrent "main" . }}aria-current="page"
        {{ else if and .Page (not .Page.IsHome) (.Page.IsAncestor $) }}aria-current="location"{{ end }}>{{ .Name | safeHTML }}</a>
   {{ end }}

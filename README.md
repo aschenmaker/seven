@@ -99,6 +99,37 @@ npm install
 hugo server
 ```
 
+## Hosting standalone pages (Artifacts)
+
+Create [`content/artifacts/_index.md`](./exampleSite/content/artifacts/_index.md) in your site and add a [menu entry](./exampleSite/config/_default/menus.en.toml) with `pageRef = "artifacts"`. The example site already includes the gallery at `/artifacts/`.
+
+Drop exported static pages into `static/artifacts/`. At build time, the gallery automatically picks up both of these layouts.
+
+| File in your site | Standalone URL |
+| --- | --- |
+| [`static/artifacts/orbit.html`](./exampleSite/static/artifacts/orbit.html) | `/artifacts/orbit.html` |
+| [`static/artifacts/palette/index.html`](./exampleSite/static/artifacts/palette/) | `/artifacts/palette/` |
+
+Each project opens in a new tab with its own HTML, styles and scripts. Keep supporting files together and use relative paths like `./palette.js`. Place each `index.html` inside its own project folder so that `/artifacts/` stays available for the gallery.
+
+Entries default to the file or folder name. To customize them, use the filename (including its extension) or folder name as a key in `_index.md`. Place optional 16∶9 covers alongside it. Translate the gallery in `_index.en.md` or another language variant while sharing the same projects.
+
+```yaml
+---
+title: Artifacts
+outputs: [HTML]
+artifacts:
+  orbit.html:
+    title: Orbit
+    image: orbit.webp
+  palette:
+    title: Palette Press
+    description: Click a swatch to copy its hex code.
+---
+```
+
+If the local list stays unchanged after adding or removing a project, restart `hugo server`. Files in `static/` are public and run on the same origin as the blog. Only publish trusted projects and assets.
+
 ## Updating Theme Module
 
 ```bash

@@ -90,7 +90,7 @@ body.hs-body {
 .site-brand img { max-height: 3.5rem; object-fit: contain; }
 .site-links {
   flex-wrap: wrap;
-  gap: .25rem 1.65rem;
+  gap: .25rem clamp(.875rem, 8vw - 2.75rem, 1.65rem);
   font-size: .9375rem;
 }
 #nav .site-links :is(button, a) {
@@ -236,6 +236,44 @@ body.hs-body {
 }
 .entry img { grid-area: 1 / 2 / 3 / 3; align-self: center; border-radius: .4rem; }
 .archive-year { margin: 2rem 0 .65rem; }
+
+/* Standalone HTML projects */
+.artifacts { width: min(56rem, 100% - 2 * var(--gutter)); }
+.artifacts .feed-heading { margin-bottom: .5rem; }
+.artifacts p { color: var(--body-text); line-height: 1.7; }
+.artifact-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
+  gap: 1.5rem 1.75rem;
+  margin-top: 2rem;
+}
+.artifact { overflow-wrap: anywhere; }
+.artifact-card { border-radius: .75rem; }
+.artifact-row { grid-column: 1 / -1; border-top: 1px solid var(--line); padding-top: 1.25rem; }
+.artifact-preview {
+  aspect-ratio: 16 / 9;
+  overflow: hidden;
+  border-radius: .75rem;
+  background: var(--soft);
+}
+.artifact-preview img { width: 100%; height: 100%; object-fit: cover; }
+.artifact h2 {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  font-size: 1.15rem;
+  font-weight: 600;
+}
+.artifact-card h2 { margin-top: 1rem; }
+.artifact h2 svg { flex: none; color: var(--muted); }
+.artifact:is(:hover, :focus-visible) h2 svg { color: var(--accent); }
+.artifact p { margin-top: .35rem; font-size: .9375rem; }
+@media (prefers-reduced-motion: no-preference) {
+  .artifact-preview img { transition: transform .25s; }
+  .artifact:is(:hover, :focus-visible) img { transform: scale(1.035); }
+}
+
 #scroll-sentinel, .feed > a[rel], .hs-pagination {
   display: flex;
   justify-content: center;

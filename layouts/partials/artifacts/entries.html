@@ -1,0 +1,36 @@
+{{/* Look only one level deep so supporting pages stay inside their project. */}}
+{{ $metadata := .Params.artifacts | default dict }}
+{{ $cards := slice }}
+{{ $rows := slice }}
+{{ if os.FileExists "static/artifacts" }}
+  {{ range os.ReadDir "static/artifacts" }}
+    {{ if hasPrefix .Name "." }}{{ continue }}{{ end }}
+    {{ $name := .Name }}
+    {{ $path := replace (urlquery .Name) "+" "%20" }}
+    {{ if .IsDir }}
+      {{ if not (os.FileExists (path.Join "static/artifacts" .Name "index.html")) }}{{ continue }}{{ end }}
+      {{ $path = printf "%s/" $path }}
+    {{ else if eq (lower .Name) "index.html" }}
+      {{ errorf "static/artifacts/index.html conflicts with the gallery. Move it into a subdirectory such as static/artifacts/demo/index.html." }}
+    {{ else if eq (lower (path.Ext .Name)) ".html" }}
+      {{ $name = strings.TrimSuffix (path.Ext .Name) .Name }}
+    {{ else }}
+      {{ continue }}
+    {{ end }}
+
+    {{/* Static projects are shared by all languages. Only the gallery is translated. */}}
+    {{ $item := index $metadata (lower .Name) }}
+    {{ $entry := dict
+      "href" (printf "artifacts/%s" $path | relURL)
+      "title" ($item.title | default $name)
+      "description" $item.description
+      "image" $item.image
+    }}
+    {{ if $item.image }}
+      {{ $cards = $cards | append $entry }}
+    {{ else }}
+      {{ $rows = $rows | append $entry }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+{{ return ($cards | append $rows) }}

@@ -52,6 +52,10 @@ pagination:
 
 skip_link: "Skip to main content"
 
+artifacts:
+  empty: "No artifacts yet."
+  open: "Open in a new tab"
+
 seo:
   page_label: "Page {{ .Number }}"
   pagination: "Pagination"

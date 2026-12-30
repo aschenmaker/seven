@@ -99,6 +99,37 @@ npm install
 hugo server
 ```
 
+## 托管独立网页（Artifacts）
+
+在站点的 `content/artifacts/` 下创建 [`_index.md`](./exampleSite/content/artifacts/_index.md)，并在 [菜单配置](./exampleSite/config/_default/menus.zh-hans.toml) 中添加 `pageRef = "artifacts"` 的菜单项。示例站已经配置好，可直接访问 `/artifacts/`。
+
+把导出的静态网页放入站点的 `static/artifacts/`，Hugo 构建时会自动收录以下两种入口。
+
+| 文件位置 | 独立页面地址 |
+| --- | --- |
+| [`static/artifacts/orbit.html`](./exampleSite/static/artifacts/orbit.html) | `/artifacts/orbit.html` |
+| [`static/artifacts/palette/index.html`](./exampleSite/static/artifacts/palette/) | `/artifacts/palette/` |
+
+作品在新标签页中打开，保留自己的 HTML、样式和脚本。多文件项目请保留目录结构，使用 `./palette.js` 这样的相对路径。将 `index.html` 放在作品自己的文件夹里，`/artifacts/` 留给作品集。
+
+默认用文件名或目录名显示作品。可以在 `_index.md` 中按文件名（含扩展名）或目录名配置标题、简介和封面。封面图与 `_index.md` 放在一起，建议比例为 16∶9。多语言站点可在 `_index.en.md` 中翻译作品信息，共用同一份网页。
+
+```yaml
+---
+title: 作品集
+outputs: [HTML]
+artifacts:
+  orbit.html:
+    title: 星体轨道
+    image: orbit.webp
+  palette:
+    title: 色板生成器
+    description: 点击色块复制色值。
+---
+```
+
+增删作品后，如果本地列表没有刷新，重启 `hugo server` 即可。作品与博客同源，`static/` 下的文件会公开发布，请只放入可信的网页和资源。
+
 ## 更新主题模块
 
 ```bash

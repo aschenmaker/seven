@@ -1,6 +1,6 @@
 {{- $pager := false -}}
 {{- $paginatedKinds := slice "taxonomy" "term" -}}
-{{- $excludedTypes := slice "archive" "goods" "thought" -}}
+{{- $excludedTypes := slice "archive" "artifacts" "goods" "thought" -}}
 {{- $enabled := or (in $paginatedKinds .Kind) (and (eq .Kind "section") (not (in $excludedTypes .Type))) -}}
 {{- if isset .Params "seopagination" -}}
   {{- $enabled = .Params.seoPagination -}}
