@@ -1,11 +1,17 @@
 /**
  * Thought activity heatmap
- * Builds a browser-local calendar year and keeps the selected year in the URL.
+ * Defaults to the last year in local time. Explicit calendar years are stored in the URL.
  */
 
 window.thoughtHeatmap = function thoughtHeatmap(heatmapData, itemsText) {
   const today = new Date();
+  today.setHours(12, 0, 0, 0);
   const browserYear = today.getFullYear();
+  const rollingStart = new Date(browserYear - 1, today.getMonth(), today.getDate(), 12);
+  // On Feb 29 the previous year's date already rolls forward to March 1.
+  if (rollingStart.getMonth() === today.getMonth()) {
+    rollingStart.setDate(rollingStart.getDate() + 1);
+  }
   const params = new URLSearchParams(window.location.search);
   const dateParam = params.get('date');
   const rawYearParam = params.get('year');
@@ -25,13 +31,14 @@ window.thoughtHeatmap = function thoughtHeatmap(heatmapData, itemsText) {
     browserYear,
     today,
     language,
-    selectedYear: dateYear || yearParam || browserYear,
+    selectedYear: yearParam,
     tooltipData: null,
     tooltipX: 0,
     tooltipY: 0,
 
     init() {
-      if (dateYear && yearParam !== dateYear) {
+      if (dateYear && !this.inRange(dateParam)) {
+        this.selectedYear = dateYear;
         const url = new URL(window.location.href);
         url.searchParams.set('year', dateYear);
         window.history.replaceState({}, '', url);
@@ -57,27 +64,31 @@ window.thoughtHeatmap = function thoughtHeatmap(heatmapData, itemsText) {
       return this.formatDate(this.today);
     },
 
-    get maxCount() {
-      const yearPrefix = `${this.selectedYear}-`;
-      const counts = Object.entries(this.heatmapData)
-        .filter(([date]) => date.startsWith(yearPrefix))
-        .map(([, count]) => Number(count) || 0);
-      return Math.max(1, ...counts);
+    get range() {
+      return this.selectedYear
+        ? { start: new Date(this.selectedYear, 0, 1, 12), end: new Date(this.selectedYear, 11, 31, 12) }
+        : { start: rollingStart, end: today };
     },
 
-    get yearTotal() {
-      const yearPrefix = `${this.selectedYear}-`;
+    inRange(date) {
+      const { start, end } = this.range;
+      return date >= this.formatDate(start) && date <= this.formatDate(end);
+    },
+
+    get counts() {
       return Object.entries(this.heatmapData)
-        .filter(([date]) => date.startsWith(yearPrefix))
-        .reduce((total, [, count]) => total + (Number(count) || 0), 0);
+        .filter(([date]) => this.inRange(date))
+        .map(([, count]) => Number(count) || 0);
     },
 
     get summaryText() {
+      const total = this.counts.reduce((sum, count) => sum + count, 0);
       if (this.language.toLowerCase().startsWith('zh')) {
-        return `${this.selectedYear} 年共 ${this.yearTotal} ${this.itemsText}`;
+        const period = this.selectedYear ? `${this.selectedYear} 年` : '最近一年';
+        return `${period}共 ${total} ${this.itemsText}`;
       }
-      const noun = this.yearTotal === 1 ? 'update' : this.itemsText;
-      return `${this.yearTotal} ${noun} in ${this.selectedYear}`;
+      const noun = total === 1 ? 'update' : this.itemsText;
+      return `${total} ${noun} in ${this.selectedYear || 'the past year'}`;
     },
 
     get weekdayLabels() {
@@ -96,25 +107,20 @@ window.thoughtHeatmap = function thoughtHeatmap(heatmapData, itemsText) {
     },
 
     get weeks() {
-      if (!this.selectedYear) {
-        return [];
-      }
-
-      const start = new Date(this.selectedYear, 0, 1, 12);
+      const range = this.range;
+      const start = new Date(range.start);
+      const end = new Date(range.end);
       start.setDate(start.getDate() - start.getDay());
-      const end = new Date(this.selectedYear, 11, 31, 12);
       end.setDate(end.getDate() + (6 - end.getDay()));
 
       const weeks = [];
       let week = [];
-      const maxCount = this.maxCount;
+      const maxCount = Math.max(1, ...this.counts);
       for (const cursor = new Date(start); cursor <= end; cursor.setDate(cursor.getDate() + 1)) {
         const date = this.formatDate(cursor);
-        const inSelectedYear = cursor.getFullYear() === this.selectedYear;
-        const isFuture = inSelectedYear
-          && this.selectedYear === this.browserYear
-          && date > this.todayKey;
-        const count = inSelectedYear ? Number(this.heatmapData[date] || 0) : 0;
+        const inRange = cursor >= range.start && cursor <= range.end;
+        const isFuture = inRange && date > this.todayKey;
+        const count = inRange ? Number(this.heatmapData[date] || 0) : 0;
         const level = count > 0
           ? Math.max(1, Math.ceil((count / maxCount) * 4))
           : 0;
@@ -123,11 +129,10 @@ window.thoughtHeatmap = function thoughtHeatmap(heatmapData, itemsText) {
           date,
           count,
           level,
-          inSelectedYear,
+          inRange,
           isFuture,
-          dayOfMonth: cursor.getDate(),
-          month: cursor.getMonth(),
-          hasContent: inSelectedYear && !isFuture && count > 0,
+          monthLabel: cursor.getDate() === 1 ? monthFormatter.format(cursor) : '',
+          hasContent: inRange && !isFuture && count > 0,
           tooltip: `${date}: ${count} ${this.itemsText}`,
         });
 
@@ -140,11 +145,7 @@ window.thoughtHeatmap = function thoughtHeatmap(heatmapData, itemsText) {
     },
 
     monthLabel(week) {
-      const firstDay = week.find((day) => day.inSelectedYear && day.dayOfMonth === 1);
-      if (!firstDay) {
-        return '';
-      }
-      return monthFormatter.format(new Date(this.selectedYear, firstDay.month, 1, 12));
+      return week.find((day) => day.inRange && day.monthLabel)?.monthLabel || '';
     },
 
     formatDate(date) {
@@ -154,14 +155,19 @@ window.thoughtHeatmap = function thoughtHeatmap(heatmapData, itemsText) {
       return `${year}-${month}-${day}`;
     },
 
-    changeYear() {
+    changeYear(value) {
+      this.selectedYear = Number(value) || null;
       const url = new URL(window.location.href);
       const selectedDate = url.searchParams.get('date');
-      if (selectedDate && !selectedDate.startsWith(`${this.selectedYear}-`)) {
+      if (selectedDate && !this.inRange(selectedDate)) {
         url.searchParams.delete('date');
         window.dispatchEvent(new CustomEvent('clear-thought-date'));
       }
-      url.searchParams.set('year', this.selectedYear);
+      if (this.selectedYear) {
+        url.searchParams.set('year', this.selectedYear);
+      } else {
+        url.searchParams.delete('year');
+      }
       window.history.pushState({}, '', url);
       this.tooltipData = null;
       this.resetScrollPosition();
@@ -199,7 +205,7 @@ window.thoughtHeatmap = function thoughtHeatmap(heatmapData, itemsText) {
         if (!scroller) {
           return;
         }
-        scroller.scrollLeft = 0;
+        scroller.scrollLeft = this.selectedYear ? 0 : scroller.scrollWidth;
       });
     },
   };

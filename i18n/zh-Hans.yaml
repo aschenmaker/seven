@@ -42,7 +42,8 @@ preview:
 
 thought:
   heatmap_title: "活跃度"
-  year_filter: "活跃度年度"
+  year_filter: "活跃度时间范围"
+  past_year: "最近一年"
   less: "较少"
   more: "较多"
   items: "条更新"

@@ -42,7 +42,8 @@ preview:
 
 thought:
   heatmap_title: "Activity"
-  year_filter: "Activity year"
+  year_filter: "Activity period"
+  past_year: "Past year"
   less: "Less"
   more: "More"
   items: "updates"

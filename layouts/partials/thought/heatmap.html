@@ -21,10 +21,10 @@
     <label class="shrink-0 whitespace-nowrap">
       <span class="sr-only">{{ $yearFilterLabel }}</span>
       <select
-        x-model.number="selectedYear"
-        @change="changeYear()"
+        @change="changeYear($event.target.value)"
         aria-label="{{ $yearFilterLabel }}"
         class="w-auto min-w-20 shrink-0 rounded-md border border-gray-300 bg-gray-50 px-2 py-1 text-sm font-medium text-gray-700 shadow-sm outline-none transition-colors hover:bg-gray-100 focus:border-emerald-500 focus:ring-2 focus:ring-emerald-500/20 dark:border-gray-600 dark:bg-gray-800 dark:text-gray-200 dark:hover:bg-gray-700">
+        <option value="" :selected="!selectedYear">{{ T "thought.past_year" | default "Past year" }}</option>
         <template x-for="year in availableYears" :key="year">
           <option :value="year" :selected="year === selectedYear" x-text="year"></option>
         </template>
@@ -68,7 +68,7 @@
               <div class="flex shrink-0 flex-col gap-[3px]" role="row">
                 <template x-for="day in week" :key="day.date">
                   <div class="h-[11px] w-[11px] shrink-0" role="gridcell">
-                    <template x-if="day.inSelectedYear">
+                    <template x-if="day.inRange">
                       <button
                         type="button"
                         class="thought-heatmap-cell block h-[11px] w-[11px]"
@@ -84,7 +84,7 @@
                         @click="selectDate(day)">
                       </button>
                     </template>
-                    <template x-if="!day.inSelectedYear">
+                    <template x-if="!day.inRange">
                       <span class="block h-[11px] w-[11px]" aria-hidden="true"></span>
                     </template>
                   </div>
